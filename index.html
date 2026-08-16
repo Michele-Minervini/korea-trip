@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Korea · Michele & Selene · 22 Aug – 11 Sep 2026</title>
 <meta name="theme-color" content="#1C211B">
+<meta name="description" content="Day-by-day plan, transport and practical info for 22 Aug – 11 Sep 2026.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Korea">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{
   --paper:#EDF1E8; --ink:#1C211B; --body:#39413A; --muted:#6C786B;
@@ -1069,6 +1076,14 @@ $("#dateReset").addEventListener("click", ()=>{
 
 renderDays(); renderTravel(); renderStays(); renderInfo(); renderToday();
 setView(store.get("view","today"));
+
+/* Offline support. Only over http(s) — opening the file directly still works,
+   it just doesn't register a worker. Failure here must never break the page. */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>
