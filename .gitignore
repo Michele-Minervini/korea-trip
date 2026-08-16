@@ -1,3 +1,6 @@
 .claude/
 frames/
 .DS_Store
+
+# 45MB design reference video - captured in design_notes.md, kept on disk only
+clip.webm
