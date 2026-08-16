@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korea · Michele & Selene · 22 Aug – 11 Sep 2026</title>
+<meta name="theme-color" content="#1C211B">
+<style>
+:root{
+  --paper:#EDF1E8; --ink:#1C211B; --body:#39413A; --muted:#6C786B;
+  --rule:#CBD3C4; --panel:#E3EAD9; --panel-line:#BFCCB4;
+  --accent:#A2453B; --amber:#B06C2E; --good:#4A7443;
+  --d1:#A2453B; --d2:#B06C2E; --d3:#87842F; --d4:#4A7443;
+  --d5:#3A6E64; --d6:#3B5E80; --d7:#565183; --d8:#764466;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --nav-h:58px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--body);
+  font-family:var(--serif);font-size:17px;line-height:1.6;
+  overflow-x:hidden;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));
+}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);margin:0;font-weight:600;line-height:1.2}
+p{margin:0 0 .7em}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(162,69,59,.35)}
+b,strong{color:var(--ink);font-weight:700}
+hr{border:0;border-top:1px solid var(--rule);margin:26px 0}
+
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- chrome ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;background:var(--ink);color:#DDE4D8;
+  padding:calc(7px + env(safe-area-inset-top)) 14px 7px;text-align:center;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+}
+.wrap{padding:20px 18px 34px;max-width:760px;margin:0 auto}
+
+nav.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--paper);border-top:1px solid var(--rule);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav.tabs button{
+  appearance:none;border:0;background:none;cursor:pointer;
+  min-height:var(--nav-h);padding:8px 2px 6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);
+}
+nav.tabs button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current="page"]{color:var(--accent)}
+.view{display:none}.view.on{display:block}
+
+/* ---------- typography blocks ---------- */
+.hero{font-size:31px;letter-spacing:-.01em;margin:2px 0 12px}
+.hero em{font-style:italic;color:var(--accent)}
+h2.sec{font-size:27px;margin:34px 0 4px}
+h2.sec:first-child{margin-top:0}
+.lede{color:var(--body);margin-bottom:18px}
+h3.sub{font-size:19px;margin:24px 0 6px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 6px}
+.stats div b{display:block;font-family:var(--serif);font-size:25px;color:var(--ink);line-height:1.1}
+.stats div span{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- day card ---------- */
+.day{border-top:1px solid var(--rule);padding:16px 0 4px}
+.day:first-of-type{border-top:0}
+.dayhead{display:flex;align-items:flex-start;gap:10px;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.chip{
+  flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:#fff;background:var(--c,var(--d1));padding:4px 7px;margin-top:3px;white-space:nowrap
+}
+.dayhead .t{flex:1;min-width:0}
+.dayhead .t .when{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:block}
+.dayhead .t .name{font-size:21px;color:var(--ink);display:block;margin-top:1px;line-height:1.2}
+.dayhead .t .cl{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--d1));display:block;margin-top:4px}
+.caret{flex:none;color:var(--muted);font-size:13px;margin-top:6px;transition:transform .15s}
+.day.open .caret{transform:rotate(90deg)}
+.daybody{display:none;padding:12px 0 10px}
+.day.open .daybody{display:block}
+
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:3px 6px;border:1px solid var(--rule);color:var(--muted);margin:0 5px 5px 0}
+.tag.conf{border-color:var(--accent);color:var(--accent)}
+.tag.free{border-color:var(--good);color:var(--good)}
+.tag.travel{border-color:var(--amber);color:var(--amber)}
+
+/* stops */
+.stop{border-left:2px solid var(--rule);padding:0 0 14px 13px;margin-left:2px}
+.stop:last-child{padding-bottom:4px}
+.stop .st{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.stop .sn{font-size:17px;color:var(--ink);font-weight:700;display:block;margin:1px 0 3px}
+.stop p{margin:0 0 5px;font-size:16px}
+.links{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.links a{border:0;margin-right:9px}
+
+/* meals */
+.meals{margin-top:12px;border-top:1px solid var(--rule);padding-top:11px}
+.meal{margin-bottom:11px}
+.meal .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.meal .nm{font-size:17px;color:var(--ink);font-weight:700}
+.meal p{margin:2px 0 4px;font-size:16px}
+.meta{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meta .bk{color:var(--amber)}
+
+/* callout */
+.note{background:var(--panel);border-left:3px solid var(--c,var(--accent));padding:11px 13px;margin:13px 0;font-size:16px}
+.note .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.note p:last-child{margin-bottom:0}
+.note.warn{border-left-color:var(--accent)}
+
+/* verify badge */
+.vf{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--amber);border:1px solid var(--amber);padding:1px 4px;margin-left:5px;vertical-align:2px}
+.vf a{color:inherit;border:0}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  text-align:left;font-weight:400;padding:0 12px 6px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{font-family:var(--mono);font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+/* legs — card list, reads better than a wide table on a phone */
+.legs{margin:14px 0}
+.leg{border-top:1px solid var(--rule);padding:13px 0}
+.leg:first-child{border-top:0}
+.legtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.legdate{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.legstatus{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.legstatus.nb{color:var(--accent)}
+.legstatus.ok{color:var(--good)}
+.leg h4{font-size:19px;margin:2px 0 3px}
+.leg p{font-size:16px;margin:0 0 4px}
+.leg p.meta{font-size:10.5px;margin-bottom:5px;line-height:1.5}
+.leg.rec{border-left:3px solid var(--good);padding-left:11px}
+
+/* box */
+.box{border:1px solid var(--panel-line);background:var(--panel);padding:13px 14px;margin:13px 0}
+.box .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.box h4{font-size:19px;margin-bottom:5px}
+.box p:last-child{margin-bottom:0}
+.box.plain{background:transparent;border-color:var(--rule)}
+
+/* checklist */
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.ck:last-child{border-bottom:0}
+.ck input{appearance:none;flex:none;width:19px;height:19px;border:1px solid var(--muted);margin:3px 0 0;cursor:pointer;background:transparent}
+.ck input:checked{background:var(--good);border-color:var(--good)}
+.ck input:checked::after{content:"✓";color:#fff;font-size:13px;display:block;text-align:center;line-height:17px}
+.ck span{flex:1;font-size:16px}
+.ck input:checked + span{color:var(--muted);text-decoration:line-through}
+
+/* today */
+.todayline{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.override{margin-top:26px;padding-top:14px;border-top:1px solid var(--rule)}
+.override label{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.override input{font-family:var(--mono);font-size:14px;padding:8px;border:1px solid var(--rule);background:transparent;color:var(--ink);width:100%;max-width:220px}
+.override button{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:none;
+  border:1px solid var(--rule);color:var(--muted);padding:8px 11px;margin-left:6px;cursor:pointer;min-height:38px}
+
+.jump{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}
+.jump button{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule);color:var(--muted);padding:8px 11px;cursor:pointer;min-height:38px}
+.jump button.on{border-color:var(--ink);color:var(--ink)}
+.phr{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin:10px 0}
+.phr div{padding:6px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.phr div:nth-child(odd){color:var(--ink);font-weight:700}
+@media(max-width:400px){.phr{grid-template-columns:1fr}.phr div:nth-child(odd){border-bottom:0;padding-bottom:0}}
+@media(min-width:620px){body{font-size:18px}.hero{font-size:40px}h2.sec{font-size:32px}}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">◷ Korea · Michele &amp; Selene · 22 Aug – 11 Sep 2026</div>
+
+<main class="wrap">
+
+<!-- ============ TODAY ============ -->
+<section class="view on" id="v-today">
+  <div id="todayHost"></div>
+  <div class="override">
+    <label for="dateOv">Pretend today is</label>
+    <input type="date" id="dateOv" min="2026-08-21" max="2026-09-12">
+    <button id="dateReset">Reset</button>
+  </div>
+</section>
+
+<!-- ============ ITINERARY ============ -->
+<section class="view" id="v-days">
+  <h1 class="hero">The <em>days</em></h1>
+  <p class="lede">Twenty-one days, four bases, one conference. Tap a day to open it. Each day names its
+  cluster — everything in that day sits inside one area or one corridor, so you are never crossing a
+  city twice for unrelated things.</p>
+  <div class="jump" id="cityJump"></div>
+  <div id="daysHost"></div>
+</section>
+
+<!-- ============ TRANSPORT ============ -->
+<section class="view" id="v-travel"><div id="travelHost"></div></section>
+
+<!-- ============ STAYS ============ -->
+<section class="view" id="v-stays"><div id="staysHost"></div></section>
+
+<!-- ============ PRACTICAL ============ -->
+<section class="view" id="v-info"><div id="infoHost"></div></section>
+
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
+  <button data-v="days"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Days</button>
+  <button data-v="travel"><svg viewBox="0 0 24 24"><path d="M4 17V5h16v12"/><path d="M4 13h16M8 21h8M9 17v4M15 17v4"/><circle cx="8" cy="9" r=".6"/><circle cx="16" cy="9" r=".6"/></svg>Travel</button>
+  <button data-v="stays"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg>Stays</button>
+  <button data-v="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Info</button>
+</nav>
+
+<script>
+/* ═══════════════ DATA ═══════════════
+   Every factual claim here is traceable to sources.md.
+   v:"…" attaches an amber VERIFY badge in the UI + its source link.  */
+
+const RATE = "KRW 1,000 ≈ $0.68 · rate taken from the Booking.com receipt in the repo, 25 Jul 2026 (KRW 823,680 = $562). For euros divide KRW by roughly 1,600 — check your own card's rate.";
+
+const M = q => "https://map.naver.com/p/search/" + encodeURIComponent(q);
+const K = q => "https://map.kakao.com/?q=" + encodeURIComponent(q);
+const G = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+const DAYS = [
+/* ---------------- DAEJEON ---------------- */
+{
+ date:"2026-08-22", dow:"Saturday", city:"Daejeon", flag:"travel", c:"var(--d1)",
+ title:"Landing, and the long ride south",
+ cluster:"Incheon → Dunsan",
+ intro:"Two flights landing twenty minutes apart, then roughly three hours to Daejeon. Plan nothing else. The single decision today is bus versus train, and the bus wins.",
+ stops:[
+  {t:"15:20 / 15:40", n:"Incheon T1 — arrivals", d:"Michele lands 15:20 (DL173), Selene 15:40 (OZ562), both Terminal 1. Immigration and bags realistically put you landside 16:30–17:15. Neither of you holds a K-ETA, so you fill a paper arrival card on the plane — do it in the air, it saves a queue.", q:"인천국제공항 제1여객터미널"},
+  {t:"~17:30", n:"Buy the essentials before leaving the airport", d:"In this order: <b>T-money card</b> from any CU/GS25 in the arrivals hall (₩3,000–4,000 + top up ₩20,000 each), <b>cash</b> from an ATM marked Global/Foreign Card, and pick up your <b>eSIM</b> QR if you bought one — activate on airport wifi before you lose it.", q:"인천공항 편의점"},
+  {t:"18:00–21:00", n:"Airport limousine bus → Daejeon", d:"Direct coach from T1 to <b>Daejeon Government Complex (정부청사)</b>, which is in Dunsan — a few minutes from the hotel rather than across town. About 3 hours, <b>₩26,000–33,000</b> each. Buy at the kiosk by the bus bays. One seat, no transfers, luggage underneath.", q:"인천공항 대전 리무진버스", v:"src-bus"},
+  {t:"~21:00", n:"Check in — Good Morning Residence Hue", d:"21 Dunsan-ro 73beon-gil, Seo-gu. Confirm the wifi and the desk when you check in — Selene works from this room for the next week.", q:"굿모닝레지던스호텔 휴 대전"}
+ ],
+ meals:{
+  lunch:{n:"On the plane", d:"Both long-haul flights serve lunch. Don't buy airport food you won't want.", meta:"— · no booking"},
+  dinner:{n:"Late dinner in Dunsan", d:"You'll arrive around 21:00 and Dunsan eats late. Anything on the Dunsan-ro strip near the hotel: a <b>gimbap-and-jjigae</b> place or a 24h <b>gukbap</b> counter. Do not attempt anything ambitious tonight.", meta:"Korean · ₩8,000–14,000 pp · no booking"}
+ },
+ transport:"Alternative if the bus queue is long: AREX Express to Seoul Station (45–55 min, ₩9,500), then KTX Seoul → Daejeon (50–65 min, ~₩23,700), then taxi. Faster on paper, but three transfers with big bags after a 12-hour flight.",
+ rain:"Irrelevant today — you're indoors and on a bus. If a typhoon warning is live, check the airport bus counter before committing; the KTX keeps running when road traffic doesn't."
+},
+{
+ date:"2026-08-23", dow:"Sunday", city:"Daejeon", flag:"free", c:"var(--d2)",
+ title:"A deliberately gentle first day",
+ cluster:"Dunsan & Expo Park — everything within 2 km of the hotel",
+ intro:"You are eight hours out of sync and it will be about 33 °C. This day is built to be abandoned halfway through without losing anything. Nothing here is more than a short walk or one metro stop from bed.",
+ stops:[
+  {t:"10:30", n:"Late start, breakfast in Dunsan", d:"Do not set an alarm. Dunsan has plenty of bakeries and coffee — this is the day to reset, not to sightsee.", q:"둔산동 대전"},
+  {t:"12:00", n:"Hanbat Arboretum", d:"The largest man-made arboretum in central Korea, split either side of the road between the Government Complex and Expo Park. <b>Free</b>, open <b>06:00–21:00</b> in summer. Deep shade, water features, and benches — the right place to be semi-conscious in the heat.", q:"한밭수목원", v:"src-daejeon"},
+  {t:"15:00", n:"Expo Science Park & Hanbit Tower", d:"Directly across the Gapcheon from the arboretum — you can walk it. Leftover from the 1993 Expo; the <b>Hanbit Tower</b> observation deck gives you the whole city in one look, which is a useful way to understand where KAIST sits relative to the hotel.", q:"한빛탑 대전", v:"src-daejeon"},
+  {t:"18:30", n:"Back to Dunsan, early night", d:"Resist staying up. Michele has an 08:00 registration tomorrow and a 07:30 taxi.", q:"둔산동"}
+ ],
+ meals:{
+  lunch:{n:"Near the arboretum / Government Complex", d:"The Government Complex block has an ordinary, good Korean lunch scene — <b>kalguksu</b> (knife-cut noodle soup) or <b>bibimbap</b>. Air-conditioned, fast, cheap.", meta:"Korean · ₩9,000–13,000 pp · no booking"},
+  dinner:{n:"Samgyeopsal in Dunsan", d:"Your first proper Korean meal: <b>grilled pork belly</b> with the full spread of side dishes. Note the Korean norm — <b>most grill places have a two-portion minimum</b>, which is fine for two of you but means you can't order one portion to share.", meta:"Korean BBQ · ₩16,000–22,000 pp · no booking · expect a queue 19:00–20:30"}
+ },
+ transport:"Hotel → arboretum is walkable (roughly 20 min) or a ₩5,000 taxi. Everything today is inside Seo-gu. Daejeon Metro Line 1 is your fallback; T-money works on it.",
+ rain:"Swap the arboretum for the <b>National Science Museum</b> next to Expo Park — large, indoor, air-conditioned, and genuinely good. Or the Shinsegae Art &amp; Science department store in Dunsan, which has an observatory and an aquarium under one roof."
+},
+{
+ date:"2026-08-24", dow:"Monday", city:"Daejeon", flag:"conference", c:"var(--d3)",
+ title:"Conference day one",
+ cluster:"KAIST by day · Dunsan in the evening",
+ conf:{from:"08:00", to:"18:30", what:"Registration 08:00 · Opening 09:20 · Memorial (Jozef Gruska) · Long Talks L1 · Regular Talks R1 · Invited: Clive Aw, Christian Kokail · Poster Session I 16:30–18:30"},
+ intro:"The longest conference day of the week — registration opens at 08:00 and Poster Session I runs to 18:30. Michele will be finished and flat. The evening is deliberately near-zero effort.",
+ stops:[
+  {t:"07:30", n:"Taxi to KAIST", d:"Hotel → <b>KAIST Auditorium (E15)</b>, 291 Daehak-ro, Yuseong-gu. About 15–25 minutes depending on traffic — Dunsan is not next door to the campus. Show the driver: <b>카이스트 대강당(E15)</b>. Use Kakao T rather than hailing.", q:"카이스트 대강당 E15", v:"src-aqis"},
+  {t:"08:00–18:30", n:"AQIS 2026 — day 1", d:"Michele is committed for the whole published block. Selene works from the room; the studio has a desk, and Dunsan is full of cafés if she wants out.", q:"KAIST 대전"},
+  {t:"19:15", n:"Dinner in Dunsan, then stop", d:"Meet at the hotel and eat within a few hundred metres. Tonight is not the night for a project.", q:"둔산동 맛집"}
+ ],
+ meals:{
+  lunch:{n:"On campus", d:"Conference lunch is scheduled 12:00–14:00 and provided in the programme. Selene eats in Dunsan — the Time World / Galleria basement food halls are quick and good.", meta:"included · no booking"},
+  dinner:{n:"Naengmyeon or kalguksu, Dunsan", d:"<b>Naengmyeon</b> — cold buckwheat noodles in iced broth — is the correct food for a 30 °C evening and for someone who has been in a lecture hall for ten hours. Daejeon is also a kalguksu city if you want it hot.", meta:"Korean · ₩10,000–15,000 pp · no booking"}
+ },
+ transport:"Taxi both ways, roughly ₩9,000–13,000 each leg. Kakao T is the app; Uber works in Korea but is just a Kakao wrapper. Google Maps will not give you usable transit directions here — use Naver or Kakao Map.",
+ rain:"No change — the whole day is indoors."
+},
+{
+ date:"2026-08-25", dow:"Tuesday", city:"Daejeon", flag:"conference", c:"var(--d4)",
+ title:"Sungsimdang and the Sky Road",
+ cluster:"Jung-gu old town — one metro line from the hotel",
+ conf:{from:"08:00", to:"18:30", what:"Plenary: Kihwan Kim (IBS) · Long Talks L2 · Regular Talks R2 · Invited: Zoe Holmes · Memorial: M. W. Hall · Poster Session II 16:30–18:30"},
+ intro:"The one Daejeon thing you should not leave without doing, and it happens to be best at night. Eunhaeng-dong is about 20 minutes from Dunsan and the two stops are two minutes apart.",
+ stops:[
+  {t:"19:00", n:"Sungsimdang, Eunhaeng-dong", d:"Daejeon's institution since 1956 and the reason Koreans stop in Daejeon at all. The thing to buy is the <b>twigim soboro</b> — a deep-fried, crackle-topped red bean bun. Main branch open <b>08:00–22:00</b>. There will be a queue; it moves.", q:"성심당 은행동", v:"src-daejeon"},
+  {t:"20:00", n:"Eunhaeng-dong Sky Road", d:"A pedestrian street with a huge LED canopy overhead running the length of it, five minutes' walk from Sungsimdang. Pointless in daylight, quite good after dark. This is where Daejeon's young crowd is.", q:"으능정이 스카이로드", v:"src-daejeon"},
+  {t:"21:00", n:"Back to Dunsan", d:"Metro Line 1 from Jungangno, or a ₩10,000 taxi.", q:"중앙로역 대전"}
+ ],
+ meals:{
+  lunch:{n:"On campus (conference) / Dunsan (Selene)", d:"Provided 12:00–14:00 for Michele.", meta:"included · no booking"},
+  dinner:{n:"Eat in Eunhaeng-dong before the bakery", d:"The old-town streets around Jungangno station are full of <b>gukbap</b> (rice soup) and <b>dakgalbi</b> places at ₩10,000-ish. Eat first, then Sungsimdang — the buns are the dessert and you'll want to carry some back.", meta:"Korean · ₩10,000–16,000 pp · no booking"}
+ },
+ transport:"Line 1 from Tanbang to Jungangno, roughly 15 minutes, ₩1,550 with T-money. Or one taxi at about ₩11,000 — with two of you the taxi is barely more than the metro and much less thinking at 21:00.",
+ rain:"The Sky Road canopy is literally a roof — this is a better plan in rain than out of it. Sungsimdang is indoors."
+},
+{
+ date:"2026-08-26", dow:"Wednesday", city:"Daejeon", flag:"conference", c:"var(--d5)",
+ title:"The free afternoon — Gyeryongsan",
+ cluster:"Gyeryongsan National Park, Donghaksa valley",
+ conf:{from:"09:00", to:"12:00", what:"Plenary: Yvonne Gao (CQT) · Regular Talks R3, ends 11:50. Free from 12:00 — afternoon AND evening."},
+ intro:"This is the only large block of daylight you get together all week: the programme frees you from 12:00 to 18:30, and unlike Thursday there is no banquet afterwards. Spend it under trees, not in the city.",
+ stops:[
+  {t:"12:00", n:"Michele leaves KAIST", d:"R3 ends 11:50. Meet Selene at the hotel or go straight on — Gyeryongsan is west of the city and KAIST is already halfway there.", q:"카이스트"},
+  {t:"13:15", n:"Donghaksa temple, Gyeryongsan", d:"A working temple at the mouth of a wooded valley in Gyeryongsan National Park, about 40 minutes from Daejeon. Founded in the 7th century and, unusually, a <b>nuns' seminary</b> for most of its modern life.", q:"동학사 계룡산", v:"src-daejeon"},
+  {t:"14:15", n:"The valley walk above the temple", d:"Follow the stream up behind the temple. This is a <b>shaded, gentle valley path</b>, not the ridge scramble to Gwaneumbong — go as far as feels good and turn round. In late August the forest is fifteen degrees more bearable than the city.", q:"계룡산국립공원"},
+  {t:"17:00", n:"Back to Daejeon", d:"Aim to be moving by 17:00 so you're eating in daylight for once.", q:"대전"}
+ ],
+ meals:{
+  lunch:{n:"Sanchae bibimbap at the Donghaksa gate", d:"The restaurant strip outside the park gate does <b>sanchae bibimbap</b> — mountain-vegetable rice bowls — and <b>pajeon</b> with makgeolli. This is the standard Korean national-park meal and it is genuinely good.", meta:"Korean · ₩10,000–15,000 pp · no booking"},
+  dinner:{n:"Yuseong — hot spring foot bath, then dinner", d:"Come back via <b>Yuseong Oncheon</b>, which has a <b>free public foot bath</b> on the street, then eat there. It's on Line 1 and roughly on the way home. Legs will thank you.", meta:"Korean · ₩12,000–20,000 pp · no booking", v:"src-daejeon"}
+ },
+ transport:"Bus 107 runs to Donghaksa from Yuseong; a taxi from KAIST is roughly 35–40 min and about ₩25,000–30,000. With a fixed 12:00 start and a hard 18:30-ish return, the taxi out is worth it — take the bus back.",
+ rain:"A wooded valley in light rain is fine and the crowds vanish. In heavy rain or a typhoon warning, swap for the <b>National Science Museum</b> or <b>Daejeon Museum of Art</b>, both indoors near Expo Park, and use the free evening for a long dinner in Dunsan instead.",
+ flagnote:"If AQIS runs an official Wednesday excursion, that replaces this — the programme labels the block 'Free time (Excursion)'. Confirm with the organisers."
+},
+{
+ date:"2026-08-27", dow:"Thursday", city:"Daejeon", flag:"conference", c:"var(--d6)",
+ title:"Banquet night",
+ cluster:"Dunsan — the banquet is on your doorstep",
+ conf:{from:"09:00", to:"20:30", what:"Plenary: Min-Hsiu Hsieh · Long Talks L3 · Regular Talks R4 · Poster Session III 15:30–17:30 · BANQUET 18:30–20:30, Vesta Buffet"},
+ intro:"Sessions end early today, at 17:30, but the conference banquet takes the evening. The good news: the banquet venue is in Dunsan, minutes from the hotel, so Michele can come back and change and Selene isn't stranded across town.",
+ stops:[
+  {t:"17:30", n:"Poster Session III ends — back to the hotel", d:"An hour to shower and change before the banquet. Taxi from KAIST, 15–25 min.", q:"카이스트 대강당 E15"},
+  {t:"18:30–20:30", n:"AQIS banquet — Vesta Buffet", d:"70 Mannyeon-ro, Seo-gu — that's Dunsan, about 5 minutes from the hotel. <b>Ask the organisers whether Selene can buy an accompanying-person ticket</b>; conference banquets usually allow it but almost always need to be told in advance.", q:"베스타뷔페 대전 만년로", v:"src-aqis"},
+  {t:"18:30–20:30", n:"If Selene isn't coming", d:"Dunsan is the right place to be alone for two hours: <b>Time World</b> and <b>Galleria</b> are open late, the Dunsan café strip is good, and Hanbat Arboretum is open until 21:00 and lit.", q:"타임월드 대전"},
+  {t:"20:45", n:"Reunite", d:"Buffet ends at 20:30 and you're both within a few hundred metres of the hotel. A quiet drink in Dunsan if there's anything left in the tank.", q:"둔산동"}
+ ],
+ meals:{
+  lunch:{n:"On campus (conference)", d:"Provided 12:00–14:00.", meta:"included · no booking"},
+  dinner:{n:"Banquet — Vesta Buffet", d:"A Korean buffet restaurant, which means a very wide spread and no ordering decisions. Selene, if separate: the Dunsan strip — try <b>dakgalbi</b> or a <b>hanjeongsik</b> set lunch-style dinner.", meta:"included for Michele · ₩15,000–25,000 pp for Selene separately · banquet booked via conference"}
+ },
+ transport:"Taxi from KAIST after 17:30 — leave a margin, Daejeon traffic at 17:45 is real. The banquet itself is walkable from the hotel.",
+ rain:"No impact. Everything tonight is indoors and within a few blocks."
+},
+{
+ date:"2026-08-28", dow:"Friday", city:"Daejeon", flag:"conference", c:"var(--d7)",
+ title:"Closing, and pack",
+ cluster:"Dunsan",
+ conf:{from:"09:00", to:"18:30", what:"Plenary: Mauro Paternostro (Palermo) · Long Talks L4 · Regular Talks R5 · R6 · Invited: Ulrik Andersen, Jianwei Wang · Closing 18:00"},
+ intro:"Closing is at 18:00 and you move to Gyeongju in the morning. Keep tonight short and get the bags done — Saturday starts with a train.",
+ stops:[
+  {t:"18:30", n:"Conference ends", d:"Michele back in Dunsan by about 19:00.", q:"카이스트 대강당 E15"},
+  {t:"19:30", n:"Last Daejeon dinner", d:"Somewhere you liked earlier in the week. There is no need to discover anything tonight.", q:"둔산동 맛집"},
+  {t:"21:00", n:"Pack, and check tomorrow's train", d:"Confirm the KTX to Singyeongju and set an alarm. Checkout tomorrow, and Gyeongju's station is not in Gyeongju.", q:"대전역"}
+ ],
+ meals:{
+  lunch:{n:"On campus (conference)", d:"Provided 12:00–14:00. Last one.", meta:"included · no booking"},
+  dinner:{n:"Dunsan, your pick", d:"If you haven't had proper <b>Korean fried chicken</b> yet, this is the night — it is a Friday-night institution and Dunsan has every chain plus better independents. Order it with beer; that pairing has a name (<b>chimaek</b>) for a reason.", meta:"Korean · ₩20,000–28,000 for two + beer · no booking"}
+ },
+ transport:"Nothing today. Tomorrow: KTX from Daejeon Station — get there 15 minutes early, it's a big station.",
+ rain:"No impact."
+},
+
+/* ---------------- GYEONGJU ---------------- */
+{
+ date:"2026-08-29", dow:"Saturday", city:"Gyeongju", flag:"travel", c:"var(--d1)",
+ title:"Into the Silla capital, and straight to the night sites",
+ cluster:"Central Gyeongju — Daereungwon, Cheomseongdae, Wolji. All walkable.",
+ intro:"A short travel morning and then the best-timed afternoon of the trip: Gyeongju's central monuments are all within one walkable square kilometre, and the two best ones are best after dark. A travel day that costs you nothing.",
+ stops:[
+  {t:"10:00", n:"Check out, Daejeon Station", d:"KTX Daejeon → <b>Singyeongju</b>. Note the name: the KTX station is Singyeongju, about 9 km outside town, not Gyeongju Station.", q:"대전역", v:"src-rail"},
+  {t:"~12:00", n:"Singyeongju → central Gyeongju", d:"Bus <b>60 or 61</b> takes about 30 minutes; a taxi is 15 minutes and <b>₩12,000–15,000</b>. With bags, take the taxi.", q:"신경주역", v:"src-rail"},
+  {t:"14:00", n:"Check in — H Avenue Hotel", d:"20 Taejong-ro 685beon-gil. Central, walking distance to almost everything below.", q:"에이치 애비뉴 호텔 경주"},
+  {t:"16:00", n:"Daereungwon Tomb Complex", d:"Twenty-three grassed royal burial mounds of the Silla kings, sitting in the middle of the modern town like green hills someone forgot to remove. <b>Cheonmachong</b> is the one you can walk inside — it was excavated in 1973 and the gold crown found in it is now in the National Museum.", q:"대릉원 경주", v:"src-gyeongju"},
+  {t:"17:30", n:"Cheomseongdae", d:"A squat stone bottle of a tower, five minutes' walk from the tombs. Built around 640 AD and generally called <b>the oldest surviving astronomical observatory in East Asia</b>. It is smaller than the photographs suggest, and better.", q:"첨성대", v:"src-gyeongju"},
+  {t:"19:30", n:"Donggung Palace & Wolji Pond, after dark", d:"The reason to do this today. A Silla secondary palace on an artificial lake, floodlit and mirrored in the water. Open <b>09:00–22:00</b>, last entry 21:30. Go at night; the daytime version is a different and much lesser thing.", q:"동궁과 월지", v:"src-gyeongju"},
+  {t:"21:00", n:"Woljeonggyo Bridge", d:"A reconstructed Silla covered bridge over the Namcheon, lit at night, ten minutes from Wolji. A short walk that closes the loop back toward town.", q:"월정교 경주"}
+ ],
+ meals:{
+  lunch:{n:"On the train, or at Singyeongju", d:"Buy something at Daejeon Station before boarding. Korean stations do good <b>gimbap</b> and the KTX is only about an hour.", meta:"₩5,000–9,000 pp · no booking"},
+  dinner:{n:"Hwangnam-dong, near the tombs", d:"Eat between Cheomseongdae and Wolji so you arrive at the pond after dark. The area does <b>Gyeongju ssambap</b> — a table covered in leaves, banchan and grilled fish or pork to wrap. Very Gyeongju, and a two-person minimum applies at most ssambap houses.", meta:"Korean · ₩15,000–22,000 pp · no booking · two-person minimum"}
+ },
+ transport:"KTX Daejeon → Singyeongju is roughly an hour. <b>Not booked yet</b> — book it on Korail. Within Gyeongju, the centre is genuinely walkable and bikes are the local method; buses 10 and 11 run the ring to Bulguksa.",
+ rain:"Wolji and Woljeonggyo are outdoor and lit — light rain actually improves the reflections. In heavy rain, move the tombs to tomorrow and go to <b>Gyeongju National Museum</b> instead (free, open until 19:00 on weekends)."
+},
+{
+ date:"2026-08-30", dow:"Sunday", city:"Gyeongju", flag:"free", c:"var(--d2)",
+ title:"Bulguksa and the grotto",
+ cluster:"East Gyeongju — Toham Mountain. One bus corridor out and back.",
+ intro:"Two UNESCO sites on the same mountain, 8th-century and unmissable. Start early: Bulguksa is a bus ride out of town and Seokguram is another climb above it, and by midday it will be over 30 °C.",
+ stops:[
+  {t:"08:30", n:"Bus 10 or 11 to Bulguksa", d:"About 40 minutes from central Gyeongju. Early is the whole trick here — both for heat and for having the terraces to yourselves.", q:"경주 버스 10번"},
+  {t:"09:15", n:"Bulguksa Temple", d:"The masterpiece of Silla Buddhist architecture, completed 774 AD. The thing to actually look at is the <b>stone terracing and the two staircases</b> — Cheongungyo and Baegungyo — which are original 8th-century work holding up wooden halls that have burned and been rebuilt repeatedly. Open from <b>07:00</b>.", q:"불국사", v:"src-gyeongju"},
+  {t:"11:15", n:"Seokguram Grotto", d:"Bus 12 up the mountain from the Bulguksa car park, roughly 20 minutes of switchbacks, then a 10-minute walk. A granite Buddha in an artificial domed cave facing the East Sea, carved around 751 AD. You view it <b>through glass</b> and cannot photograph it — go anyway. It is the single finest object in Korea.", q:"석굴암", v:"src-gyeongju"},
+  {t:"14:30", n:"Back down, and stop", d:"Return bus to town. Afternoon deliberately empty — this is a hot, stair-heavy morning and the relaxed pace means three stops, not five.", q:"경주"},
+  {t:"18:30", n:"Hwangridan-gil", d:"Gyeongju's café and dessert street, a strip of converted old houses. Try the <b>sibwonppang</b> — 'ten-won bread', a coin-shaped castella bun with a molten mozzarella centre. Absurd and correct.", q:"황리단길", v:"src-gyeongju"}
+ ],
+ meals:{
+  lunch:{n:"Bulguksa gate restaurants", d:"The strip below the temple car park. <b>Sanchae bibimbap</b> again, or <b>doenjang jjigae</b> — fermented soybean stew, salty and restorative after the grotto stairs.", meta:"Korean · ₩10,000–14,000 pp · no booking"},
+  dinner:{n:"Hwangridan-gil, back in town", d:"The street has moved well beyond cafés — there's good <b>hanu beef</b>, modern Korean, and pasta if you need a break. Sunday evening is busy; expect to wait 20 minutes at the popular places, and note that <b>Korean restaurants generally don't take reservations for two</b> — you queue.", meta:"Korean / modern · ₩18,000–30,000 pp · walk-in, expect a queue"}
+ },
+ transport:"Buses 10 and 11 do the loop from the intercity terminal via the tomb area to Bulguksa. Bus 12 connects Bulguksa to Seokguram — check the return times when you arrive, they are not frequent.",
+ rain:"Both sites are open-air but partly sheltered and are fine in rain — the temple in wet weather is arguably better. If it's torrential, invert with tomorrow: do the National Museum (indoor, free) today and Bulguksa Monday."
+},
+{
+ date:"2026-08-31", dow:"Monday", city:"Gyeongju", flag:"free", c:"var(--d3)",
+ title:"The museum, the hanok village, and the old palace grounds",
+ cluster:"Wolseong corridor — museum, Gyochon, Woljeonggyo. All walkable or one short bus.",
+ intro:"A Monday, which in Korea normally means closed museums. Gyeongju National Museum is the exception — it is open, free, and air-conditioned, which makes it exactly the right place to put the hottest part of the day.",
+ stops:[
+  {t:"10:00", n:"Gyeongju National Museum", d:"<b>Open Mondays</b> — it closes only on 1 January, Seollal, Chuseok and the first Monday of March and November, so the usual Korean museum rule does not apply. <b>Free.</b> Weekday hours 10:00–18:00, last entry 17:30. This is where the Cheonmachong gold crown lives, along with the Emille Bell — everything you saw as a mound on Saturday is explained here.", q:"국립경주박물관", v:"src-gyeongju-museum"},
+  {t:"13:30", n:"Gyochon Hanok Village", d:"A compact traditional village next to the river, built around the <b>Choi family house</b> — twelve generations of one of Korea's great landowning families, known for a set of house rules about never letting anyone within a hundred li go hungry. Free to wander; hanbok rental everywhere.", q:"교촌마을 경주", v:"src-gyeongju"},
+  {t:"15:30", n:"Woljeonggyo Bridge, by day", d:"You saw it lit on Saturday; it connects directly to Gyochon and the daylight version shows you the carpentry. Walk the riverbank back toward Wolseong.", q:"월정교 경주"},
+  {t:"19:00", n:"Hwangridan-gil or Hwangnam-dong", d:"Last Gyeongju night. Bags in the morning — you move to Busan tomorrow.", q:"황리단길"}
+ ],
+ meals:{
+  lunch:{n:"Near the museum / Wolseong", d:"The museum has a decent café, and the Wolseong side has small Korean places. Keep it light — the afternoon is a walk.", meta:"Korean · ₩9,000–14,000 pp · no booking"},
+  dinner:{n:"Gyeongju ssambap or hanu, Hwangnam-dong", d:"If you skipped ssambap on Saturday, do it tonight — it's the local speciality and Gyeongju does it better than anywhere. Otherwise <b>hanu</b> (Korean beef) is the splurge option here and Gyeongsangbuk-do is good cattle country.", meta:"Korean · ₩20,000 pp (ssambap) / ₩45,000–70,000 pp (hanu) · walk-in"}
+ },
+ transport:"Museum, Wolseong, Gyochon and Woljeonggyo form a single walkable arc along the river — roughly 25 minutes end to end. Buses 10/11 shortcut it if the heat wins.",
+ rain:"The museum is already the indoor anchor — just spend longer in it. Gyochon has covered walkways; skip the riverbank if it's heavy."
+},
+
+/* ---------------- BUSAN ---------------- */
+{
+ date:"2026-09-01", dow:"Tuesday", city:"Busan", flag:"travel", c:"var(--d1)",
+ title:"To the coast",
+ cluster:"Haeundae — beach, headland, market. All within walking distance of the hotel.",
+ intro:"The shortest transfer of the trip: Gyeongju to Busan is under an hour by bus. You should be on Haeundae beach by mid-afternoon. Everything today is within fifteen minutes' walk of where you're sleeping.",
+ stops:[
+  {t:"10:30", n:"Check out, Gyeongju Express Bus Terminal", d:"Buses to Busan run <b>every 30 minutes</b> and take about <b>50 minutes</b> — no reservation needed, roughly ₩8,000. This is simpler and cheaper than the train.", q:"경주고속버스터미널", v:"src-rail"},
+  {t:"12:30", n:"Busan Nopo → Haeundae", d:"The bus arrives at Nopo, in the far north. Metro Line 1 to Seomyeon, change to Line 2, out at Haeundae — about an hour. Or a taxi, roughly ₩30,000, if you're tired of transfers.", q:"노포역 부산"},
+  {t:"15:00", n:"Check in — Marysol by Haeundae beach", d:"37 Gunam-ro, Haeundae-gu — Gunam-ro is the street that runs from Haeundae station straight down to the sand. You are about five minutes from the beach.", q:"마리솔 해운대"},
+  {t:"16:30", n:"Haeundae Beach", d:"Korea's most famous stretch of sand. Late August still counts as beach season, so it will be busy and there may well be <b>sand sculptures</b> along the front. Swim if you want — the water is warm in September.", q:"해운대해수욕장"},
+  {t:"18:00", n:"Dongbaekseom and Nurimaru", d:"The wooded headland at the west end of the beach, with a boardwalk right around it and <b>Nurimaru APEC House</b> at the tip. Twenty minutes' walk from the hotel and the best sunset view of the Gwangan Bridge.", q:"동백섬 누리마루"}
+ ],
+ meals:{
+  lunch:{n:"On the bus / at Nopo", d:"Grab something in Gyeongju before boarding. It's a 50-minute ride.", meta:"₩6,000–10,000 pp · no booking"},
+  dinner:{n:"Haeundae Traditional Market", d:"A covered market street two minutes from the hotel, and a much better dinner than the beachfront restaurants. Look for <b>ssiat hotteok</b> (seed-stuffed fried pancake), grilled skewers, and fresh <b>eomuk</b> — Busan's fish cake, which is a genuinely different and better thing here than elsewhere in Korea.", meta:"Korean street food · ₩10,000–18,000 pp · no booking", q:"해운대시장"}
+ },
+ transport:"Gyeongju → Busan by intercity bus is the recommendation: frequent, cheap, no booking, and it drops you on the metro. The KTX alternative goes Singyeongju → Busan Station in about 30 minutes but needs the taxi to Singyeongju first and lands you further from Haeundae.",
+ rain:"Swap the headland for the <b>Busan Museum of Art</b> or the aquarium at the beach's east end. The market is covered."
+},
+{
+ date:"2026-09-02", dow:"Wednesday", city:"Busan", flag:"free", c:"var(--d2)",
+ title:"The east coast, north to south",
+ cluster:"Yonggungsa → Songjeong → Cheongsapo → Mipo. One coastal corridor, one direction.",
+ intro:"A clean one-way sweep down the coast, ending with the Sky Capsule back into Haeundae. Doing it in this order means you hit the temple before the crowds and finish with the ride rather than queueing for it at midday.",
+ stops:[
+  {t:"08:00", n:"Haedong Yonggungsa", d:"A temple built onto the rocks at the sea's edge — almost unique in Korea, where temples are usually in mountains. Go <b>before 09:00</b> and you will have it nearly to yourself; by 11:00 it is a procession. Bus 181 from Haeundae, about 30 minutes.", q:"해동용궁사", v:"src-busan"},
+  {t:"10:30", n:"Songjeong Beach", d:"A quieter, surfier beach than Haeundae, and the northern end of the Blueline Park line. Coffee on the sand, then pick up the train.", q:"송정해수욕장"},
+  {t:"12:30", n:"Beach Train & Sky Capsule, Blueline Park", d:"Built on the old Donghae Nambu railway along the cliffs. The <b>Sky Capsule</b> is a four-person pod running Cheongsapo → Mipo at walking speed, about 30 minutes, and <b>you must book it in advance — slots sell out weeks ahead</b>. Roughly ₩50,000 for a capsule depending on route and direction. The Beach Train covers the longer stretch and is easier to get on.", q:"해운대 블루라인파크", v:"src-busan", bk:1},
+  {t:"15:00", n:"Cheongsapo Daritdol Skywalk", d:"A glass-floored walkway out over the water at Cheongsapo, right by the Sky Capsule station. Free, five minutes, worth the detour.", q:"청사포 다릿돌전망대"},
+  {t:"18:30", n:"Back in Haeundae", d:"You end at Mipo, which is the eastern end of Haeundae beach — walk back along the sand.", q:"미포 해운대"}
+ ],
+ meals:{
+  lunch:{n:"Grilled clams at Cheongsapo", d:"Cheongsapo's speciality is <b>jogae gui</b> — a tray of assorted shellfish grilled at your table, which is a Busan institution. Sea view, plastic chairs, excellent. Also the place for <b>anchovy</b> dishes if they're in season.", meta:"Seafood · ₩25,000–35,000 for two · no booking · two-person minimum"},
+  dinner:{n:"Grilled eel, Haeundae", d:"Busan does <b>jangeo gui</b> — charcoal-grilled freshwater eel — better than anywhere, and it's on your own Busan shortlist. Rich, expensive by Korean standards, and the right reward for a long coastal day. Ask the hotel to point you at their local one.", meta:"Seafood · ₩30,000–45,000 pp · worth calling ahead", bk:1}
+ },
+ transport:"Bus 181 from Haeundae station to Yonggungsa; 100/139 along the coast to Songjeong. <b>Book the Sky Capsule now</b> — this is the one thing on the whole trip that reliably sells out. Direction matters: Cheongsapo → Mipo puts the sea on your side.",
+ rain:"The Sky Capsule and Beach Train run in rain and the glass gets atmospheric. Yonggungsa in rain is dramatic but the rocks get slippery. Fallback: <b>Busan Museum of Art</b> and the <b>Shinsegae Centum City</b> department store, which holds the Guinness record for the largest in the world."
+},
+{
+ date:"2026-09-03", dow:"Thursday", city:"Busan", flag:"free", c:"var(--d3)",
+ title:"Day trip — Tongyeong",
+ cluster:"Tongyeong, on the south coast",
+ intro:"The long-travel day you asked for. Be honest with yourselves about the numbers: it is roughly two hours each way from Haeundae, which is more moving than any other day of this trip. Tongyeong repays it — it is the prettiest harbour town on the south coast — but the swap below is a real option.",
+ stops:[
+  {t:"07:30", n:"Haeundae → Busan Seobu (Sasang) terminal", d:"Metro Line 2 all the way across the city, about 50 minutes. This is the part that makes today long.", q:"부산서부시외버스터미널"},
+  {t:"08:45", n:"Express bus to Tongyeong", d:"Roughly 1 hour 20 minutes, buses run frequently. About ₩14,000 each way.", q:"통영종합버스터미널", v:"src-busan"},
+  {t:"10:30", n:"Hallyeosudo Cable Car", d:"Up Mireuksan for the view over the Hallyeohaesang archipelago — hundreds of islands scattered across the strait. This is the single reason Tongyeong is worth the journey. Closes in high wind, so check before travelling.", q:"통영 케이블카", v:"src-busan"},
+  {t:"13:30", n:"Dongpirang Mural Village", d:"A hillside of painted houses above the harbour, saved from demolition by the murals. Smaller and less commercial than Gamcheon, which you'll see tomorrow — a useful contrast rather than a repeat.", q:"동피랑벽화마을"},
+  {t:"15:00", n:"Jungang Traditional Market", d:"The harbour market, and the place to eat <b>chungmu gimbap</b> — plain rice rolls served with squid and radish kimchi on the side, invented here for ferry passengers.", q:"통영중앙시장"},
+  {t:"16:30", n:"Bus back", d:"Aim for the 16:30–17:00 departures. You'll be back in Haeundae around 19:30.", q:"통영종합버스터미널"}
+ ],
+ meals:{
+  lunch:{n:"Chungmu gimbap, Jungang market", d:"The local invention, and cheap. Also look for <b>ttongppang</b> — honey-filled 'dung bread', named with characteristic Korean directness.", meta:"Korean · ₩8,000–12,000 pp · no booking"},
+  dinner:{n:"Back in Haeundae — samgyeopsal or chimaek", d:"You'll be tired and it'll be 19:30. Something within five minutes of the hotel.", meta:"Korean · ₩18,000–25,000 pp · no booking"}
+ },
+ transport:"Total round trip is about 4½ hours of moving. Geoje is the shorter alternative — around an hour from Sasang to Gohyeon, with Windy Hill and the Oedo botanical island.",
+ rain:"The cable car closes in high wind and heavy rain, which removes the point of going. <b>Check the forecast the night before and swap if it looks bad.</b>",
+ flagnote:"THE SWAP: if 4½ hours of travel doesn't sound relaxed, spend today in Busan instead — <b>Jeonpo Café Street</b> (Busan's coffee district, on your own shortlist), then <b>Samgwangsa</b> temple after dark for the forty thousand hanging lanterns, then dinner at <b>Eonyang Bulgogi Busangib</b>, the Michelin Bib Gourmand bulgogi place you'd flagged. That is a better relaxed day than Tongyeong, honestly."
+},
+{
+ date:"2026-09-04", dow:"Friday", city:"Busan", flag:"free", c:"var(--d4)",
+ title:"West sweep — Gamcheon, Jagalchi, Gwangalli",
+ cluster:"Nampo-dong west, then east along the coast to Gwangalli. One direction, no doubling back.",
+ intro:"Old Busan in the morning while it's cooler, the fish market at lunch, and then a single eastward run back toward the hotel with the bridge lights at the end. Nothing here retraces its own steps.",
+ stops:[
+  {t:"09:00", n:"Gamcheon Culture Village", d:"A hillside of pastel houses stacked in terraces, built by <b>Korean War refugees and a religious sect</b> in the 1950s and turned into an art project in 2009. Go early: it faces east, so the morning light is right, and by noon the alleys are shoulder to shoulder. Buy the stamp map at the entrance and follow it.", q:"감천문화마을", v:"src-busan"},
+  {t:"12:00", n:"Jagalchi Fish Market", d:"Korea's largest seafood market, run largely by women — the <b>Jagalchi ajumma</b> are an institution. Ground floor to choose, upstairs to have it cooked. Confronting if you're squeamish, essential if you're not.", q:"자갈치시장", v:"src-busan"},
+  {t:"14:30", n:"Gukje Market & BIFF Square", d:"Directly inland from Jagalchi and walkable. The postwar black market that became Busan's commercial heart, plus the film-festival street with its handprints and its <b>ssiat hotteok</b> stalls.", q:"국제시장 부산"},
+  {t:"18:30", n:"Gwangalli Beach", d:"Metro back east, out at Gwangan. The beach faces the <b>Gwangan Bridge</b>, which is lit after dark, and the whole seafront is bars and cafés looking at it. If your dates line up with a drone show, this is where it happens.", q:"광안리해수욕장"}
+ ],
+ meals:{
+  lunch:{n:"Jagalchi — choose it downstairs, eat it upstairs", d:"The classic move: pick your fish on the ground floor, pay, and the upstairs restaurants cook it. <b>Agree the price before they cut anything.</b> Alternatively <b>Gamcheon beef soup</b> up at the village — on your own shortlist, and lighter.", meta:"Seafood · ₩30,000–60,000 for two · no booking · agree price first"},
+  dinner:{n:"Gwangalli seafront", d:"Anything with a window. This is also good <b>hoe</b> (raw fish) territory if you want it, or <b>milmyeon</b> — Busan's wheat-noodle answer to naengmyeon, invented by North Korean refugees here.", meta:"Korean / seafood · ₩20,000–35,000 pp · walk-in"}
+ },
+ transport:"Metro Line 1 to Toseong for Gamcheon, then the village bus (2 or 2-2) up the hill — it's a steep climb otherwise. Jagalchi and Nampo are the next stops down Line 1. Then Line 1 → Seomyeon → Line 2 → Gwangan. Single westward-then-eastward sweep, no backtracking.",
+ rain:"Gamcheon is steep and its alleys get slippery — do it in rain only with proper shoes. Jagalchi and Gukje are covered. Wet-weather substitute for Gamcheon: <b>Busan Modern History Museum</b> in Jung-gu, ten minutes from Jagalchi."
+},
+
+/* ---------------- SEOUL ---------------- */
+{
+ date:"2026-09-05", dow:"Saturday", city:"Seoul", flag:"travel", c:"var(--d1)",
+ title:"North on the KTX, and straight into Jongno",
+ cluster:"Ikseon-dong & Gwangjang — your hotel's own neighbourhood",
+ intro:"Two and a half hours on the fastest train in the country, and then you're living in one of the best-placed hotels in Seoul. Ikseon-dong is literally out of the front door; Gwangjang Market is a ten-minute walk. Today needs no planning beyond turning left.",
+ stops:[
+  {t:"10:00", n:"Check out, Busan Station", d:"Line 1 from Haeundae side to Busan Station. <b>KTX Busan → Seoul, about 2h20–2h40.</b> This is a Saturday — <b>book it in advance, this is the leg most likely to sell out.</b>", q:"부산역", v:"src-rail"},
+  {t:"~13:30", n:"Seoul Station → Jongno 3-ga", d:"Metro Line 1, four stops, about ten minutes. Or a taxi for ₩8,000–10,000 with bags.", q:"종로3가역"},
+  {t:"15:00", n:"Check in — Top Hotel & Residence", d:"14 Samil-daero 28-gil, Jongno-gu. Check-in 15:00–22:00. Studio with a kitchen and a washing machine — <b>do your laundry tonight</b>, you're two weeks in.", q:"14 삼일대로28길 종로구"},
+  {t:"16:30", n:"Ikseon-dong Hanok Village", d:"A dense grid of 1930s hanok alleys, now cafés and small restaurants, immediately around your hotel. Seoul's oldest planned hanok district and the most pleasant place in the city to have no particular plan.", q:"익선동 한옥마을", v:"src-seoul"},
+  {t:"19:00", n:"Gwangjang Market", d:"Ten minutes' walk east. Korea's oldest daily market and the best street-food hall in the country: <b>bindaetteok</b> (mung bean pancakes ground on the spot), <b>mayak gimbap</b>, live octopus if you insist. Sit at a stall counter, point, and drink soju.", q:"광장시장", v:"src-seoul"},
+  {t:"21:00", n:"Cheonggyecheon stream", d:"The buried stream that was dug back out from under an expressway in 2005. It runs between Gwangjang and your hotel, below street level and several degrees cooler. Walk it home.", q:"청계천"}
+ ],
+ meals:{
+  lunch:{n:"On the KTX", d:"Buy at Busan Station before boarding. Korean station food is good and the trolley is not.", meta:"₩6,000–10,000 pp · no booking"},
+  dinner:{n:"Gwangjang Market stalls", d:"Do not eat a restaurant meal tonight. Eat four small things standing up: bindaetteok, mayak gimbap, tteokbokki, and whatever the queue is for. <b>Cash is still useful here</b> though most stalls now take cards.", meta:"Korean street food · ₩12,000–20,000 pp · no booking"}
+ },
+ transport:"KTX Busan → Seoul is the fastest option and lands you at Seoul Station on Line 1, four stops from the hotel. <b>Not booked — do this one first.</b>",
+ rain:"Ikseon's alleys are narrow and largely covered by awnings; Gwangjang is entirely under roof. This is a rain-proof day."
+},
+{
+ date:"2026-09-06", dow:"Sunday", city:"Seoul", flag:"free", c:"var(--d2)",
+ title:"Gyeongbokgung, Bukchon, Samcheong-dong",
+ cluster:"North-west Jongno — palace, hanok village, café street. One continuous uphill walk.",
+ intro:"The standard Seoul first day, and standard for good reason — the route from the palace's east gate up through Bukchon to Samcheong-dong is one unbroken walk with no transport in the middle. Gyeongbokgung is closed on Tuesdays, so Sunday is the right slot.",
+ stops:[
+  {t:"09:30", n:"Gyeongbokgung Palace", d:"The main Joseon palace, founded 1395, burned by the Japanese invasion of 1592, rebuilt in 1867, largely demolished under colonial rule and now substantially reconstructed. <b>₩3,000</b>, September hours <b>09:00–18:00</b>, last entry 17:00, <b>closed Tuesdays</b>. Free entry if you're wearing hanbok — there are rental shops on every corner in Bukchon.", q:"경복궁", v:"src-palaces"},
+  {t:"10:00", n:"Changing of the Royal Guard", d:"At Gwanghwamun, the main gate, usually <b>10:00 and 14:00</b>. Outside the ticketed area, so free. Ten minutes, genuinely good, and it fixes the palace's scale in your head before you go in.", q:"광화문", v:"src-palaces"},
+  {t:"12:30", n:"National Folk Museum of Korea", d:"Inside the palace grounds, so no second ticket. <b>Free.</b> Also the air-conditioned midday shelter this day needs.", q:"국립민속박물관"},
+  {t:"14:30", n:"Bukchon Hanok Village", d:"Six hundred years of hanok on the hill between the two palaces, and still <b>a residential neighbourhood</b> — there are signs asking for quiet and they mean it. Some alleys have visiting hours. The famous view is from Bukchon-ro 11-gil looking down over the tiled roofs toward the city.", q:"북촌한옥마을", v:"src-seoul"},
+  {t:"16:30", n:"Samcheong-dong", d:"The street running north from the palace's east side: galleries, small shops, and Seoul's most agreeable café stretch. Walk down it rather than up.", q:"삼청동"}
+ ],
+ meals:{
+  lunch:{n:"Tongin Market, west of the palace", d:"The <b>dosirak café</b> system: buy brass tokens at the entrance, walk the market filling a lunchbox tray from whichever stalls you like, then sit and eat it. About ₩5,000 for ten tokens. One of the best-value lunches in Seoul.", meta:"Korean · ₩8,000–12,000 pp · no booking · closed some Mondays"},
+  dinner:{n:"Samcheong-dong — sujebi or Korean set menu", d:"The area's speciality is <b>sujebi</b>, hand-torn dough soup, which sounds dull and isn't. For something bigger, Samcheong has good <b>hanjeongsik</b> — a full spread of small dishes. Sunday evening is busy; go before 18:30 or after 20:00.", meta:"Korean · ₩12,000 pp (sujebi) / ₩30,000–45,000 pp (hanjeongsik) · walk-in"}
+ },
+ transport:"Line 3 to Gyeongbokgung, exit 5, straight into the palace. Everything after that is on foot and slightly uphill. Come home from Anguk on Line 3, one stop from Jongno 3-ga.",
+ rain:"The palace is largely open courtyards — grim in heavy rain. Wet-weather version: the <b>National Folk Museum</b> and the <b>National Palace Museum</b> (both free, both on the palace grounds), then Samcheong-dong's cafés and galleries, and save the courtyards for another morning."
+},
+{
+ date:"2026-09-07", dow:"Monday", city:"Seoul", flag:"free", c:"var(--d3)",
+ title:"Day trip — Suwon Hwaseong",
+ cluster:"Suwon, one hour south",
+ intro:"Monday closes Changdeokgung, Deoksugung, Changgyeonggung and most of Seoul's museums. Hwaseong is a fortress wall in the open air and does not care what day it is — which is exactly why this day trip belongs here rather than anywhere else in the week.",
+ stops:[
+  {t:"09:00", n:"Train to Suwon", d:"Line 1 direct from Jongno 3-ga area, about an hour, or a much faster ITX/Mugunghwa from Seoul Station (roughly 30 minutes). T-money covers Line 1.", q:"수원역"},
+  {t:"10:30", n:"Hwaseong Fortress wall", d:"Built 1794–96 by King Jeongjo for his father's tomb, and a genuine turning point — it used <b>brick as well as stone</b>, and cranes designed by the scholar Jeong Yak-yong. UNESCO listed. The full circuit is 5.7 km; the northern stretch from Janganmun to Hwaseomun is the good bit and takes about an hour.", q:"수원 화성", v:"src-suwon"},
+  {t:"13:30", n:"Hwaseong Haenggung", d:"The palace inside the walls, where the king stayed when visiting. Martial-arts demonstrations most afternoons in the main courtyard.", q:"화성행궁"},
+  {t:"15:30", n:"Suwon Traditional Market / Galbi street", d:"Suwon's other claim: <b>Suwon galbi</b>, beef short ribs, is a nationally recognised regional dish. The market beneath the fortress is the place.", q:"수원 통닭거리"},
+  {t:"18:00", n:"Train back to Seoul", d:"Home by about 19:30. Keep the evening free — tomorrow starts early.", q:"수원역"}
+ ],
+ meals:{
+  lunch:{n:"Inside the walls", d:"Small Korean places along the market street below Paldalmun gate. <b>Kalguksu</b> or <b>bibimbap</b>, cheap and quick.", meta:"Korean · ₩9,000–13,000 pp · no booking"},
+  dinner:{n:"Suwon galbi, before the train", d:"The regional speciality, and worth timing the day around. Around ₩40,000–60,000 per person at the well-known houses — this is one of the trip's splurges. Alternatively Suwon's <b>tongdak</b> (whole fried chicken) street is a third of the price and very good.", meta:"Korean BBQ · ₩40,000–60,000 pp · booking advisable at the famous houses", bk:1}
+ },
+ transport:"Line 1 is direct and covered by T-money but slow. The ITX-Saemaeul or Mugunghwa from Seoul Station halves it and costs a few thousand won — worth it in both directions.",
+ rain:"A 5.7 km wall walk in rain is miserable. Wet-weather swap: stay in Seoul and do the <b>War Memorial of Korea</b> (huge, indoor, free) plus <b>Leeum Museum</b> — but check Leeum's Monday status first, most private museums close."
+},
+{
+ date:"2026-09-08", dow:"Tuesday", city:"Seoul", flag:"free", c:"var(--d4)",
+ title:"Day trip — the DMZ",
+ cluster:"Paju / Panmunjom, north of Seoul",
+ intro:"Tuesday closes Gyeongbokgung and Jongmyo, and DMZ tours don't run on Sundays or Mondays — so Tuesday is the natural slot. This has to be an organised tour: the area is under military control and you cannot go independently.",
+ stops:[
+  {t:"07:30", n:"Tour pickup, central Seoul", d:"Most operators pick up around Myeongdong or City Hall, both a short taxi from the hotel. <b>Bring your passports</b> — no passport, no entry, no exceptions, and there is a dress code on JSA tours.", q:"명동역"},
+  {t:"09:30", n:"Imjingak & Freedom Bridge", d:"The civilian-accessible edge: a park of memorials, a rusting locomotive shot through with bullet holes, and ribbons tied to the wire by families from the north.", q:"임진각"},
+  {t:"11:00", n:"Third Infiltration Tunnel", d:"One of four discovered tunnels dug south by North Korea, found in 1978. You walk down a steep access ramp into it. <b>Not for the claustrophobic</b>, and the ramp back up is harder than it looks.", q:"제3땅굴"},
+  {t:"12:30", n:"Dora Observatory & Dorasan Station", d:"Binoculars across the DMZ to the North Korean propaganda village, and a fully built railway station with no trains, signposted 'To Pyeongyang'.", q:"도라전망대"},
+  {t:"17:00", n:"Back in Seoul", d:"Evening free. You're a short walk from Ikseon-dong — use it.", q:"익선동"}
+ ],
+ meals:{
+  lunch:{n:"Included on most tours", d:"Usually a set Korean lunch — bulgogi or bibimbap — at a restaurant near Imjingak. Check whether yours includes it when booking.", meta:"usually included · booked with tour"},
+  dinner:{n:"Ikseon-dong, near the hotel", d:"After a long, sober day, eat well and close by. Ikseon has good modern Korean and the alleys are lit and pleasant at night.", meta:"Korean / modern · ₩20,000–35,000 pp · some places take bookings"}
+ },
+ transport:"Book the tour, not the transport — everything is included. <b>JSA/Panmunjom needs at least 72 hours' notice</b> and can be cancelled at no notice for military or political reasons. The standard DMZ tour (Imjingak, Third Tunnel, Dora, Dorasan) is far more reliable and runs Tuesday to Saturday.",
+ rain:"Runs regardless — most of it is a bus, a tunnel and an observatory.",
+ flagnote:"JSA STATUS: the Panmunjom blue conference buildings have <b>not reopened</b> since July 2023, and the JSA orientation tour no longer includes stepping into North Korea. Limited JSA access has been running through authorised operators, but confirm what is actually included before paying — if it's the blue huts you want, you may be booking a disappointment. The standard DMZ tour is unaffected."
+},
+{
+ date:"2026-09-09", dow:"Wednesday", city:"Seoul", flag:"free", c:"var(--d5)",
+ title:"Changdeokgung, the Secret Garden, and Jongmyo",
+ cluster:"East Jongno — three UNESCO sites, all within fifteen minutes' walk of the hotel.",
+ intro:"The best palace day in Seoul, and it is on your doorstep. Changdeokgung is closed Mondays and Jongmyo closed Tuesdays, so Wednesday is the only day this week that gets you both. One booking to make in advance — see the note.",
+ stops:[
+  {t:"09:30", n:"Changdeokgung Palace", d:"The palace the Joseon kings actually preferred to live in, and the best-preserved of the five. Unlike Gyeongbokgung's rigid grid it is <b>laid out to follow the hill</b>, which is precisely why UNESCO listed it. <b>₩3,000</b>, closed Mondays.", q:"창덕궁", v:"src-palaces"},
+  {t:"11:00", n:"Huwon — the Secret Garden", d:"The royal rear garden, 78 acres of it, <b>accessible only on a timed guided tour</b> with no free wandering. <b>Additional ₩5,000.</b> Ninety minutes. Pavilions, a lotus pond and a library, and by some distance the most beautiful place in Seoul.", q:"창덕궁 후원", v:"src-palaces", bk:1},
+  {t:"14:00", n:"Changgyeonggung Palace", d:"Connected to Changdeokgung by a gate in the wall, so you can walk straight through without leaving the grounds. Quieter, greener, and with the <b>Daeonsil</b> — an 1909 cast-iron and glass greenhouse, the first Western-style building on a Korean palace site.", q:"창경궁"},
+  {t:"16:00", n:"Jongmyo Shrine", d:"The Confucian royal ancestral shrine, UNESCO listed, and architecturally the strangest thing in Seoul — a single, enormously long, almost undecorated hall. <b>Entry is by guided tour only</b> on weekdays; English tours at <b>10:00, 12:00, 14:00 and 16:00</b>. <b>Closed Tuesdays.</b>", q:"종묘", v:"src-palaces"},
+  {t:"19:00", n:"Ikseon-dong, home", d:"Jongmyo's south gate is a ten-minute walk from the hotel.", q:"익선동"}
+ ],
+ meals:{
+  lunch:{n:"Between Changdeokgung and Changgyeonggung", d:"The Wonseo-dong side has small Korean restaurants. Or walk five minutes to Ikseon-dong. Keep it light — Huwon is 90 minutes of standing.", meta:"Korean · ₩10,000–16,000 pp · no booking"},
+  dinner:{n:"Ikseon-dong — the trip's Seoul splurge", d:"Ikseon has excellent modern Korean in converted hanok — the kind of place where the tasting menu is ₩60,000–80,000 and worth it. Alternatively <b>Jongno 3-ga's pojangmacha alley</b> is fifty metres from your door: outdoor tents, grilled intestines, soju, and no menu in English. Both are correct answers.", meta:"Modern Korean ₩60,000–80,000 pp / pocha ₩20,000 pp · book the former", bk:1}
+ },
+ transport:"All on foot from the hotel. Changdeokgung's main gate is about fifteen minutes' walk; Jongmyo is ten.",
+ rain:"Huwon is a garden and the tour runs regardless — take an umbrella, it's a wooded valley and rather good wet. If it's torrential, the <b>National Museum of Korea</b> swaps in and you move this to Thursday.",
+ flagnote:"BOOK HUWON IN ADVANCE. Tickets are released online <b>exactly 6 days before, at 10:00 Korean time</b> — so for Wednesday 9 September, that is <b>Thursday 3 September at 10:00 KST</b>, while you're in Busan. Set an alarm. Tours sell out, especially the English ones."
+},
+{
+ date:"2026-09-10", dow:"Thursday", city:"Seoul", flag:"free", c:"var(--d6)",
+ title:"The museum, the mountain, and the last shop",
+ cluster:"Yongsan → Namsan → Myeongdong. A single line north-east back toward the hotel.",
+ intro:"Last full day. The national museum in the morning while it's hot, the mountain at sunset, and Myeongdong at the end — which is also where you'll process your tax refunds. Everything runs in one direction back toward bed.",
+ stops:[
+  {t:"10:00", n:"National Museum of Korea", d:"The sixth-largest museum in the world and <b>free</b>. Do not attempt all of it. Go straight to the <b>Prehistory and Ancient History</b> wing for the Silla gold you've been looking at mounds of, and the <b>Buddhist sculpture</b> room for the Pensive Bodhisattva — a 7th-century gilt-bronze figure that is arguably the greatest work of art Korea has produced.", q:"국립중앙박물관", v:"src-seoul"},
+  {t:"14:30", n:"Namsan and N Seoul Tower", d:"Line 4 from Ichon to Myeongdong, then the cable car up. The whole city, the river, and the mountains behind it in one turn. Go up in late afternoon and stay for the light changing.", q:"N서울타워"},
+  {t:"18:00", n:"Myeongdong", d:"Down the hill on foot. Korea's cosmetics and street-food district — chaotic, commercial, and the right place to spend your last won. <b>This is where you do the tax refund</b>: look for the Global Blue / KTP desks, and see the Info tab.", q:"명동"},
+  {t:"21:00", n:"Home, and pack", d:"Line 4 to Chungmuro, change to Line 3, out at Jongno 3-ga. Or a ₩7,000 taxi. <b>Pack tonight</b> — tomorrow is brutal.", q:"종로3가역"}
+ ],
+ meals:{
+  lunch:{n:"Museum café or Ichon", d:"The museum has a decent café and a food court. Don't leave the site for lunch — you'll lose an hour.", meta:"₩10,000–16,000 pp · no booking"},
+  dinner:{n:"Myeongdong street food, or a last proper meal", d:"Myeongdong's stalls do grilled cheese lobster, tornado potato and egg bread — fun, not dinner. For a real last meal, walk fifteen minutes to <b>Euljiro</b>, which is where Seoul actually eats: <b>Euljiro 3-ga's noodle and grill alleys</b> are ten minutes from your hotel and far better than anything in Myeongdong.", meta:"Korean · ₩15,000–30,000 pp · walk-in"}
+ },
+ transport:"Line 4 (Ichon → Myeongdong) then walk. Namsan cable car, or the 02/05 shuttle bus up from Chungmuro.",
+ rain:"The museum absorbs a whole wet day comfortably. Skip the tower — the view is the entire point and cloud removes it — and substitute the <b>War Memorial of Korea</b>, which is one metro stop from the museum and also free."
+},
+{
+ date:"2026-09-11", dow:"Friday", city:"Seoul", flag:"travel", c:"var(--d7)",
+ title:"Out",
+ cluster:"Jongno → Seoul Station → Incheon",
+ intro:"Michele flies at 12:55 and Selene at 13:35, both from Incheon. Working backwards from a three-hour international check-in, you leave the hotel at about 08:15. There is no morning here — do not plan one.",
+ stops:[
+  {t:"07:30", n:"Up, final check of the room", d:"Passports, chargers, the washing machine, the safe. Checkout window is 10:00–11:00 but you're leaving early — settle up the night before or drop the key.", q:"종로3가"},
+  {t:"08:15", n:"Leave for Seoul Station", d:"Taxi, ₩8,000–10,000, ten minutes. With luggage this is worth it over the metro at rush hour.", q:"서울역"},
+  {t:"08:50", n:"AREX Express to Incheon T1", d:"Non-stop, <b>43 minutes</b>, about <b>₩11,000</b>. Departs from the basement of Seoul Station — allow ten minutes to find it, it is a long walk from the taxi rank. The all-stops commuter train is cheaper and takes about 25 minutes longer.", q:"서울역 공항철도", v:"src-arex"},
+  {t:"09:45", n:"Incheon Terminal 1", d:"Both flights leave from T1. Michele: <b>China Eastern MU5042 to Shanghai Pudong, 12:55</b>. Selene: <b>Korean Air KE927 to Milan Malpensa, 13:35</b>. Do the tax refund kiosks <b>before</b> security — see the Info tab.", q:"인천국제공항 제1여객터미널"},
+  {t:"10:00", n:"Say goodbye", d:"Different gates, different continents. Forty minutes apart.", q:"인천국제공항"}
+ ],
+ meals:{
+  lunch:{n:"Airside at Incheon", d:"T1 has a good food court in the transit area. Spend the last of the cash — won is awkward to change back.", meta:"₩12,000–20,000 pp"},
+  dinner:{n:"On the plane", d:"—", meta:"—"}
+ },
+ transport:"AREX Express from Seoul Station is the only sensible option: fixed journey time, no traffic risk, and it goes straight to T1. Leaving Jongno at 08:15 puts you airside with time to spare. <b>Do not attempt to leave later than 08:45.</b>",
+ rain:"No impact — the AREX is unaffected by weather. If a typhoon is forecast, check flight status the night before."
+}
+];
+
+const HOTELS = [
+ {city:"Daejeon", n:"Good Morning Residence Hotel Hue", inD:"22 Aug", outD:"29 Aug", nights:7,
+  addr:"21 Dunsan-ro 73beon-gil, Seo-gu, Daejeon (1314 Dunsan-dong)", q:"굿모닝레지던스호텔 휴 대전",
+  ref:"Booked on Booking.com — confirmation not in the repo", tel:"+82 42 489 4000",
+  notes:"Dunsan-dong is Daejeon's main commercial and dining district; Tanbang Station (Line 1) is about ten minutes' walk. <b>It is not near KAIST</b> — allow 15–25 minutes by taxi each way for the conference. The banquet venue on Thursday is a few minutes away in the same district.",
+  work:"Confirm wifi speed and that the room has a usable desk at check-in — Selene works from here for seven days, which is the longest single stretch of the trip.",
+  v:"src-hotel-dj"},
+ {city:"Gyeongju", n:"H Avenue Hotel", inD:"29 Aug", outD:"1 Sep", nights:3,
+  addr:"20, Taejong-ro 685beon-gil, Gyeongju 38157", q:"에이치 애비뉴 호텔 경주",
+  ref:"Booking.com 9162045989058950980 · $220.98 paid 25 Jul 2026",
+  notes:"Central Gyeongju. The tomb complex, Cheomseongdae, Wolji and Hwangridan-gil are all within a comfortable walk, which is why the Gyeongju days barely use transport.",
+  work:"Only three nights and no working days fall here — 29–31 Aug is a weekend plus a Monday."},
+ {city:"Busan", n:"Marysol by Haeundae beach", inD:"1 Sep", outD:"5 Sep", nights:4,
+  addr:"37, Gunam-ro, Haeundae-gu, Busan 48095", q:"마리솔 해운대",
+  ref:"Booking.com 2989947762225844282 · $271.45 paid 25 Jul 2026",
+  notes:"Gunam-ro runs from Haeundae metro station down to the beach — you are roughly five minutes from both. Haeundae Traditional Market is two minutes away and is the best cheap dinner in the area.",
+  work:"Wed 2 – Fri 4 Sep are working days if Selene keeps a normal week."},
+ {city:"Seoul", n:"Top Hotel & Residence", inD:"5 Sep", outD:"11 Sep", nights:6,
+  addr:"14, Samil-daero 28-gil, Jongno-gu, Seoul 03133", q:"14 삼일대로28길 종로구 서울",
+  ref:"Booking.com 5463.378.743 · PIN 4909 · $562 (₩823,680)", tel:"+82 10 9513 5247",
+  notes:"Standard Studio Double in <b>Ikseon-dong</b>, next to Jongno 3-ga station where metro lines 1, 3 and 5 meet. Check-in 15:00–22:00, checkout 10:00–11:00. The listing includes a <b>desk, kitchen and washing machine</b>. Free cancellation ended 29 Aug.",
+  work:"Mon 7 – Thu 10 Sep are working days. The confirmed desk makes this the best of the four for Selene; <b>wifi is not itemised on the confirmation</b>, so ask the property before you arrive.",
+  v:"src-hotel-seoul"}
+];
+
+/* ═══════════════ RENDER ═══════════════ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("kr_"+k); return v===null?d:JSON.parse(v);}catch(e){return d} },
+  set(k,v){ try{ localStorage.setItem("kr_"+k,JSON.stringify(v)); }catch(e){} }
+};
+
+const vfBadge = id => id ? ` <span class="vf"><a href="sources.md#${id}">verify</a></span>` : "";
+const mapLinks = q => q ? `<div class="links"><a href="${M(q)}" target="_blank" rel="noopener">Naver ›</a><a href="${K(q)}" target="_blank" rel="noopener">Kakao ›</a><a href="${G(q)}" target="_blank" rel="noopener">Google ›</a></div>` : "";
+
+function dayHTML(d, i, open){
+  const flagTag = {conference:'<span class="tag conf">Conference</span>',free:'<span class="tag free">Free day</span>',travel:'<span class="tag travel">Travel day</span>'}[d.flag];
+  const dt = new Date(d.date+"T12:00:00");
+  const when = `${d.dow} ${dt.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][dt.getMonth()]} · ${d.city}`;
+
+  const conf = d.conf ? `<div class="note warn" style="--c:var(--accent)"><span class="lbl">Michele is at AQIS ${d.conf.from}–${d.conf.to}</span><p>${d.conf.what}</p></div>` : "";
+
+  const stops = d.stops.map(s=>`<div class="stop">
+      <span class="st">${esc(s.t)}</span>
+      <span class="sn">${esc(s.n)}${vfBadge(s.v)}${s.bk?' <span class="vf" style="color:var(--amber)">book ahead</span>':''}</span>
+      <p>${s.d}</p>${mapLinks(s.q)}</div>`).join("");
+
+  const meal = (lbl,m)=>`<div class="meal"><span class="lbl">${lbl}</span>
+      <div class="nm">${esc(m.n)}${m.bk?' <span class="vf" style="color:var(--amber)">book</span>':''}</div>
+      <p>${m.d}</p><div class="meta">${m.meta}</div>${mapLinks(m.q)}</div>`;
+
+  const flagnote = d.flagnote ? `<div class="note" style="--c:var(--amber)"><span class="lbl">Worth knowing</span><p>${d.flagnote}</p></div>` : "";
+
+  return `<article class="day${open?" open":""}" data-date="${d.date}" style="--c:${d.c}">
+    <button class="dayhead" data-toggle="${i}">
+      <span class="chip">Day ${i+1}</span>
+      <span class="t"><span class="when">${when}</span><span class="name">${esc(d.title)}</span><span class="cl">${esc(d.cluster)}</span></span>
+      <span class="caret">▸</span>
+    </button>
+    <div class="daybody">
+      <div>${flagTag}</div>
+      <p>${d.intro}</p>
+      ${conf}${flagnote}
+      ${stops}
+      <div class="meals">${meal("Lunch",d.meals.lunch)}${meal("Dinner",d.meals.dinner)}</div>
+      <div class="note" style="--c:${d.c}"><span class="lbl">Getting around</span><p>${d.transport}</p></div>
+      <div class="note" style="--c:${d.c}"><span class="lbl">If it rains — or the heat wins</span><p>${d.rain}</p></div>
+    </div>
+  </article>`;
+}
+
+/* ---- itinerary ---- */
+function renderDays(){
+  const opened = store.get("open",{});
+  $("#daysHost").innerHTML = DAYS.map((d,i)=>dayHTML(d,i,!!opened[d.date])).join("");
+  const cities=[...new Set(DAYS.map(d=>d.city))];
+  $("#cityJump").innerHTML = cities.map(c=>`<button data-city="${c}">${c}</button>`).join("");
+}
+
+/* ---- today ---- */
+function todayISO(){
+  const ov = store.get("dateOverride",null);
+  if(ov) return ov;
+  const n=new Date();
+  return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+}
+function renderToday(){
+  const iso = todayISO();
+  const ov = store.get("dateOverride",null);
+  const idx = DAYS.findIndex(d=>d.date===iso);
+  let html = "";
+
+  if(idx>=0){
+    html = `<div class="todayline">${ov?"Showing (override)":"Today"} · day ${idx+1} of ${DAYS.length}</div>`
+         + dayHTML(DAYS[idx],idx,true);
+    const nx = DAYS[idx+1];
+    if(nx) html += `<div class="box plain"><span class="lbl">Tomorrow</span><h4>${esc(nx.title)}</h4><p>${esc(nx.cluster)} — ${esc(nx.city)}.</p></div>`;
+  } else {
+    const first=DAYS[0], last=DAYS[DAYS.length-1];
+    const before = iso < first.date;
+    html = `<h1 class="hero">Korea, <em>soon</em></h1>
+      <p class="lede">${before
+        ? `The trip starts on <b>22 August 2026</b> in Incheon and ends on <b>11 September</b>. Today's date is outside it, so there's nothing scheduled — use the tabs below, or set a date to preview a day.`
+        : `The trip ran from <b>22 August</b> to <b>11 September 2026</b>. Nothing scheduled for today.`}</p>
+      <div class="stats">
+        <div><b>21</b><span>days</span></div>
+        <div><b>4</b><span>bases</span></div>
+        <div><b>20</b><span>nights</span></div>
+        <div><b>5</b><span>conference days</span></div>
+      </div>
+      <div class="box"><span class="lbl">Do these first</span>
+      <h4>Nothing is booked for any intercity leg</h4>
+      <p>Six train and bus legs, plus the Sky Capsule and the DMZ tour. The Busan → Seoul KTX on Saturday 5 September is the one most likely to sell out. See the Travel tab.</p></div>`;
+  }
+  $("#todayHost").innerHTML = html;
+  $("#dateOv").value = ov || "";
+}
+
+/* ---- travel ---- */
+function renderTravel(){
+  $("#travelHost").innerHTML = `
+  <h1 class="hero">Getting <em>around</em></h1>
+  <p class="lede">Six intercity legs, none of them booked yet. Korea's rail network is excellent and cheap; the
+  thing that catches people out is that Google Maps does not do transit directions here.</p>
+
+  <div class="note warn"><span class="lbl">Book these now</span>
+  <p><b>1.</b> KTX Busan → Seoul, Sat 5 Sep — the highest-risk leg, a Saturday on the busiest line in the country.<br>
+  <b>2.</b> Haeundae Sky Capsule, Wed 2 Sep — sells out weeks ahead.<br>
+  <b>3.</b> DMZ tour, Tue 8 Sep — 72 hours minimum for JSA.<br>
+  <b>4.</b> KTX Daejeon → Singyeongju, Sat 29 Aug.<br>
+  <b>5.</b> Changdeokgung Huwon — opens exactly 6 days before, 10:00 KST on Thu 3 Sep.</p></div>
+
+  <h2 class="sec">Airport → Daejeon</h2>
+  <p class="lede">You land at 15:20 and 15:40 on a Saturday, with checked bags, after eleven to fourteen hours in the air. That should decide it.</p>
+  <div class="legs">
+   <div class="leg rec">
+     <div class="legtop"><span class="legdate">Option A</span><span class="legstatus ok">Recommended</span></div>
+     <h4>Airport limousine bus</h4>
+     <p class="meta">ICN T1 → Daejeon Government Complex · ~3h · ₩26,000–33,000 pp<span class="vf"><a href="sources.md#src-bus">verify</a></span></p>
+     <p>One seat the whole way, luggage underneath, no transfers — and it stops in <b>Dunsan</b>, minutes from the hotel, rather than at Daejeon Station across town. Buy at the kiosk by the bus bays on the arrivals level.</p>
+   </div>
+   <div class="leg">
+     <div class="legtop"><span class="legdate">Option B</span><span class="legstatus">Faster on paper</span></div>
+     <h4>AREX + KTX, via Seoul Station</h4>
+     <p class="meta">ICN → Seoul Stn → Daejeon · ~2h15 moving · ₩9,500 + ~₩23,700 pp</p>
+     <p>Genuinely quicker if nothing goes wrong, but it is <b>three transfers with checked bags</b> after eleven to fourteen hours in the air, and it lands you at Daejeon Station, which still needs a taxi.</p>
+   </div>
+   <div class="leg">
+     <div class="legtop"><span class="legdate">Option C</span><span class="legstatus nb">No</span></div>
+     <h4>Taxi the whole way</h4>
+     <p class="meta">~2h15 · ₩200,000+</p>
+     <p>Roughly seven times the bus for a similar journey time.</p>
+   </div>
+  </div>
+
+  <h2 class="sec">Every intercity leg</h2>
+  <div class="legs">
+   <div class="leg">
+     <div class="legtop"><span class="legdate">Sat 22 Aug</span><span class="legstatus nb">Not booked</span></div>
+     <h4>Incheon → Daejeon</h4>
+     <p class="meta">Limousine bus · ~3h · ₩26,000–33,000 pp</p>
+     <p>Buy on arrival at the airport kiosk. No advance booking, buses are frequent.</p>
+   </div>
+   <div class="leg">
+     <div class="legtop"><span class="legdate">Sat 29 Aug</span><span class="legstatus nb">Not booked</span></div>
+     <h4>Daejeon → Gyeongju</h4>
+     <p class="meta">KTX to Singyeongju ~1h, ~₩20,000 pp · then taxi 15 min, ₩12,000–15,000<span class="vf"><a href="sources.md#src-rail">verify</a></span></p>
+     <p>Book on Korail one to two weeks ahead. <b>The KTX station is Singyeongju, about 9 km outside town</b> — not Gyeongju Station. With bags, take the taxi rather than bus 60/61.</p>
+   </div>
+   <div class="leg">
+     <div class="legtop"><span class="legdate">Tue 1 Sep</span><span class="legstatus ok">No booking needed</span></div>
+     <h4>Gyeongju → Busan</h4>
+     <p class="meta">Intercity bus · ~50 min · ~₩8,000 pp · every 30 minutes</p>
+     <p>Turn up at Gyeongju Express Bus Terminal and buy on the spot. Arrives at Nopo in north Busan; metro Line 1 → Line 2 to Haeundae, about an hour more.</p>
+   </div>
+   <div class="leg">
+     <div class="legtop"><span class="legdate">Sat 5 Sep</span><span class="legstatus nb">Not booked — urgent</span></div>
+     <h4>Busan → Seoul</h4>
+     <p class="meta">KTX · 2h20–2h40 · ~₩60,000 pp</p>
+     <p><b>The riskiest leg on the trip.</b> A Saturday morning on Korea's busiest line — book this one first, before anything else on this page.</p>
+   </div>
+   <div class="leg">
+     <div class="legtop"><span class="legdate">Fri 11 Sep</span><span class="legstatus ok">No booking needed</span></div>
+     <h4>Seoul → Incheon T1</h4>
+     <p class="meta">AREX Express · 43 min · ~₩11,000 pp<span class="vf"><a href="sources.md#src-arex">verify</a></span></p>
+     <p>From the basement of Seoul Station. <b>Leave Jongno by 08:15</b> for Michele's 12:55 departure — see the last day.</p>
+   </div>
+  </div>
+
+  <div class="box"><span class="lbl">How to book Korean trains</span>
+  <h4>Use Korail's English site, not the Korean app</h4>
+  <p>Book at <a href="https://www.korail.com/global/eng/main" target="_blank" rel="noopener">korail.com/global/eng</a> — the official English portal, which takes foreign Visa and Mastercard. The Korean-language KORAIL+ app is better once you're there but is known to reject foreign cards. Tickets are e-tickets; a screenshot is enough.</p>
+  <p><b>KTX vs SRT:</b> SRT is the competing high-speed operator on the same corridor. It leaves from Suseo in south-east Seoul rather than Seoul Station, which makes it wrong for you — stick to KTX.</p>
+  <p><b>A Korail Pass is not worth it here.</b> Your three train legs come to roughly ₩80,000; a 3-day flexible pass costs more than that.<span class="vf"><a href="sources.md#src-rail">verify</a></span></p></div>
+
+  <h2 class="sec">Inside each city</h2>
+  <h3 class="sub">T-money</h3>
+  <p>One rechargeable card covering metro, buses and most taxis in every city you visit, plus convenience stores. Buy it at any CU, GS25, 7-Eleven or the airport for <b>₩3,000–4,000</b>, then top up in cash at the same counter or at station machines. <b>Get one each</b> — you can't tap two people through on one card on the bus.</p>
+  <p>Base metro fare is around <b>₩1,400–1,550</b> and transfers between metro and bus are free within 30 minutes if you tap out. Tap in <i>and</i> out on buses or you're charged the maximum.</p>
+
+  <h3 class="sub">Per city</h3>
+  <div class="tw"><table>
+   <tr><th>City</th><th>What you'll use</th><th>Notes</th></tr>
+   <tr><td><b>Daejeon</b></td><td>Metro Line 1, taxis</td><td>One metro line only, so taxis matter more here. KAIST runs are ₩9,000–13,000</td></tr>
+   <tr><td><b>Gyeongju</b></td><td>Buses 10/11/12, walking</td><td>The centre is genuinely walkable; bikes are the local method. Buses to Bulguksa are infrequent — check return times</td></tr>
+   <tr><td><b>Busan</b></td><td>Metro lines 1 & 2, coastal buses</td><td>Line 2 runs Haeundae → Seomyeon → Sasang and is your spine. Buses 181/100/139 do the east coast</td></tr>
+   <tr><td><b>Seoul</b></td><td>Metro, everything</td><td>Jongno 3-ga has lines 1, 3 and 5. You will barely need a taxi</td></tr>
+  </table></div>
+
+  <h3 class="sub">Taxis</h3>
+  <p><b>Kakao T</b> is the app — install it before you fly and register a card. Uber exists in Korea but is a thin wrapper over Kakao. Regular taxis start around <b>₩4,800</b> in Seoul and less elsewhere; there is a late-night surcharge after midnight. Many drivers speak no English: <b>show the destination in Korean</b>, which every map link on this page gives you.</p>
+
+  <h2 class="sec">Maps — this matters</h2>
+  <div class="note warn"><span class="lbl">Read this before you rely on your phone</span>
+  <p><b>Google Maps does not give walking or transit directions in South Korea.</b> Export restrictions on mapping data mean Google has never had the licence. It will show you the map and it will find places, but ask it how to get somewhere on foot and it will refuse or give you nonsense. This surprises people daily.</p></div>
+  <div class="tw"><table>
+   <tr><th>App</th><th>Best for</th><th>Weakness</th></tr>
+   <tr><td><b>Naver Map</b></td><td>Public transport, walking directions, opening hours, the most complete place database</td><td>English is partial — some results are Korean-only</td></tr>
+   <tr><td><b>KakaoMap</b></td><td>Walking, taxis (pairs with Kakao T), slightly better English labels</td><td>Thinner on business details than Naver</td></tr>
+   <tr><td>Google Maps</td><td>Finding a place, reading reviews in English, saving pins</td><td><b>No usable directions.</b> Use it to decide where, not how</td></tr>
+  </table></div>
+  <p>Every place on this dashboard links out to all three, with the Korean name pre-filled — that name is also what you show a taxi driver.</p>
+
+  <h2 class="sec">A to B, the whole trip</h2>
+  <div class="tw"><table>
+   <tr><th>From</th><th>To</th><th>How</th><th>Time</th></tr>
+   <tr><td>Incheon T1</td><td>Daejeon (Dunsan)</td><td>Limousine bus to Government Complex</td><td class="n">~3h</td></tr>
+   <tr><td>Hotel, Dunsan</td><td>KAIST E15</td><td>Taxi — 카이스트 대강당(E15)</td><td class="n">15–25 min</td></tr>
+   <tr><td>Hotel, Dunsan</td><td>Sungsimdang / Sky Road</td><td>Line 1 Tanbang → Jungangno, or taxi</td><td class="n">15–20 min</td></tr>
+   <tr><td>Daejeon</td><td>Gyeongju</td><td>KTX to Singyeongju, then taxi</td><td class="n">~1h20</td></tr>
+   <tr><td>Gyeongju centre</td><td>Bulguksa</td><td>Bus 10 or 11</td><td class="n">~40 min</td></tr>
+   <tr><td>Bulguksa</td><td>Seokguram</td><td>Bus 12 up the mountain</td><td class="n">~20 min</td></tr>
+   <tr><td>Gyeongju</td><td>Busan Haeundae</td><td>Bus to Nopo, Line 1 → Line 2</td><td class="n">~2h</td></tr>
+   <tr><td>Haeundae</td><td>Yonggungsa</td><td>Bus 181</td><td class="n">~30 min</td></tr>
+   <tr><td>Haeundae</td><td>Gamcheon</td><td>Line 2 → Line 1 Toseong, then village bus</td><td class="n">~70 min</td></tr>
+   <tr><td>Busan</td><td>Seoul</td><td>KTX, Busan Stn → Seoul Stn</td><td class="n">2h20–2h40</td></tr>
+   <tr><td>Seoul Stn</td><td>Jongno 3-ga</td><td>Line 1, four stops</td><td class="n">~10 min</td></tr>
+   <tr><td>Hotel, Ikseon</td><td>Gyeongbokgung</td><td>Line 3 Anguk → walk, or 20 min on foot</td><td class="n">~15 min</td></tr>
+   <tr><td>Hotel, Ikseon</td><td>Changdeokgung / Jongmyo</td><td>Walk</td><td class="n">10–15 min</td></tr>
+   <tr><td>Seoul</td><td>Suwon</td><td>Line 1 direct, or ITX from Seoul Stn</td><td class="n">30–60 min</td></tr>
+   <tr><td>Jongno</td><td>Incheon T1</td><td>Taxi to Seoul Stn, AREX Express</td><td class="n">~65 min</td></tr>
+  </table></div>`;
+}
+
+/* ---- stays ---- */
+function renderStays(){
+  $("#staysHost").innerHTML = `
+  <h1 class="hero">Where you <em>sleep</em></h1>
+  <p class="lede">Four properties, twenty nights, all booked. Three have confirmation numbers in the repo;
+  the Daejeon one you confirmed directly.</p>
+  ${HOTELS.map(h=>`
+   <div class="box">
+     <span class="lbl">${esc(h.city)} · ${esc(h.inD)} – ${esc(h.outD)} · ${h.nights} night${h.nights>1?"s":""}</span>
+     <h4>${esc(h.n)}${vfBadge(h.v)}</h4>
+     <p class="meta" style="margin-bottom:8px">${esc(h.addr)}${h.tel?" · "+esc(h.tel):""}</p>
+     <p>${h.notes}</p>
+     <p><b>For Selene's work:</b> ${h.work}</p>
+     <p class="meta">${esc(h.ref)}</p>
+     ${mapLinks(h.q)}
+   </div>`).join("")}
+
+  <div class="note warn"><span class="lbl">Timezone — Selene's working hours</span>
+  <p>Korea is <b>UTC+9</b> with no daylight saving. Italy in late August and early September is on CEST, <b>UTC+2</b>. So <b>Korea is Italy + 7 hours</b>.</p>
+  <p>If Selene works a Korean day, 09:00–18:00 in Seoul is <b>02:00–11:00 in Italy</b> — meaning Italian colleagues only come online in her late afternoon, and the overlap is roughly <b>16:00–18:00 Korean time</b>. If she needs a real Italian working day, that is 16:00–01:00 Korean, which would take the evenings out. The plans here assume the first: Korean daytime hours, evenings free, reuniting with Michele as each conference day ends.</p></div>
+
+  <div class="note"><span class="lbl">Nights accounted for</span>
+  <p>22–29 Aug Daejeon (7) · 29 Aug–1 Sep Gyeongju (3) · 1–5 Sep Busan (4) · 5–11 Sep Seoul (6). That is <b>20 nights</b>, which is exactly 22 August to 11 September. No gaps.</p></div>`;
+}
+
+/* ---- practical ---- */
+function renderInfo(){
+  $("#infoHost").innerHTML = `
+  <h1 class="hero">Living <em>there</em></h1>
+  <p class="lede">The things that are annoying to work out on arrival, worked out in advance.</p>
+
+  <h2 class="sec">Entry</h2>
+  <div class="note" style="--c:var(--good)"><span class="lbl">Good news</span>
+  <p><b>Neither of you needs a K-ETA.</b> Korea's temporary K-ETA exemption has been extended to <b>31 December 2026</b>, and both <b>Italy</b> and the <b>United States</b> are on the list of 22 exempt countries. You enter visa-free for up to 90 days.<span class="vf"><a href="sources.md#src-keta">verify</a></span></p>
+  <p>The catch: <b>without a K-ETA you must fill in the paper arrival card</b> on the plane, and you can't use the automated gates. If you'd rather skip the queue, applying for a K-ETA anyway (about ₩10,000) buys you the fast lane. Do it at least 72 hours before flying, and only through <b>k-eta.go.kr</b> — the copycat sites charge several times the price.</p></div>
+
+  <h2 class="sec">Connectivity</h2>
+  <p>Selene is working remotely for most of this trip, which changes the calculus: you are not buying "enough data for maps", you are buying something that can carry video calls.</p>
+  <div class="tw"><table>
+   <tr><th>Option</th><th>Rough cost</th><th>Suits</th><th>Catch</th></tr>
+   <tr><td><b>eSIM</b> (Airalo, Saily, Ubigi, Nomad)</td><td class="n">€15–35 / 20 days</td><td>Both of you, one each</td><td>Data only — no Korean phone number. Your phone must be eSIM-capable and carrier-unlocked</td></tr>
+   <tr><td><b>Holafly eSIM</b></td><td class="n">€60–90</td><td>Heavy use</td><td>Marketed as unlimited but throttles after a daily threshold; more expensive than the others</td></tr>
+   <tr><td><b>Physical SIM</b> (KT, SKT at the airport)</td><td class="n">₩30,000–60,000</td><td>Anyone wanting a Korean number</td><td>Requires a counter visit on arrival, when you'll be tired</td></tr>
+   <tr><td><b>Pocket wifi</b></td><td class="n">₩5,000–8,000/day</td><td>Two people sharing</td><td>A device to carry, charge and return. Ties you together — bad, since you separate every conference day</td></tr>
+  </table></div>
+  <div class="box"><span class="lbl">Recommendation</span>
+  <h4>One eSIM each, bought before you fly</h4>
+  <p>You separate every single conference day, so a shared pocket wifi is the wrong shape. Buy two eSIMs, install them at home while you still have working data, and activate on landing. Your shortlist in the repo — Saily, Airalo, Holafly, Nomad, Ubigi — is the right set; <b>Airalo and Ubigi are the reliable middle</b>. Get 20 GB+ for Selene given the video calls.</p>
+  <p>Korea has near-universal free public wifi in cafés, metro stations and hotels, so the eSIM is mostly a fallback — but not one to skip.</p>
+  <p class="meta">Nothing purchased yet as of 15 Aug 2026<span class="vf"><a href="sources.md#src-esim">verify</a></span></p></div>
+
+  <h2 class="sec">Money</h2>
+  <p><b>Card acceptance is close to universal</b> — Korea is one of the most cashless countries on earth. Contactless Visa and Mastercard work almost everywhere, including most market stalls and taxis.</p>
+  <p><b>Where you still want cash:</b> a few older market stalls, some temple entrances, small rural buses, and the Gyeongju bike hire. <b>₩100,000–150,000 between you</b> is plenty for the whole trip.</p>
+  <p><b>ATMs:</b> not every Korean ATM takes foreign cards. Look for ones marked <b>"Global"</b> or with the Plus/Cirrus logos — the reliable ones are in <b>7-Eleven, CU and GS25</b>, and at the airport. Bank branch ATMs often refuse foreign cards outright and frequently close overnight.</p>
+  <div class="note"><span class="lbl">Rate</span><p>${RATE}</p></div>
+
+  <h2 class="sec">Tax refund</h2>
+  <p>Spend over <b>₩15,000</b> in a single shop displaying a Tax Free sign and you can reclaim the VAT. Two routes:</p>
+  <p><b>Immediate refund</b> — most Myeongdong and department stores deduct it at the till if you show your passport. Simplest; do this where offered. Cap is ₩500,000 per purchase.<br>
+  <b>Airport refund</b> — keep the receipts, then at Incheon use the self-service kiosks <b>before</b> you go through security. If a purchase is over ₩600,000 you may be asked to show the goods at customs, so don't check them in first.</p>
+  <p><b>Carry your passport when shopping.</b> No passport at the till, no refund later.</p>
+
+  <h2 class="sec">Power</h2>
+  <p><b>220 V, 60 Hz, Type C and Type F</b> — the standard round two-pin European plug. <b>Selene needs no adapter at all.</b> Michele, coming from the US, needs a Type C/F adapter and should check that laptop and phone chargers are rated 100–240 V (almost all are; hair dryers and shavers often are not).</p>
+
+  <h2 class="sec">Etiquette, briefly</h2>
+  <p><b>No tipping.</b> Not in restaurants, not in taxis, not in hotels. Leaving money can cause genuine confusion. Prices include service.</p>
+  <p><b>Two hands</b> when giving or receiving anything — money, a card, a drink — to anyone older or in any formal setting. Pour for others, not yourself, and turn slightly away when drinking with someone senior.</p>
+  <p><b>Shoes off</b> in guesthouses, temples, some traditional restaurants with floor seating, and anyone's home. Wear socks you're happy to be seen in.</p>
+  <p><b>Queue properly</b> and stand right on escalators. On the metro, the seats at the carriage ends are reserved for the elderly, pregnant and disabled — they stay empty even when the train is packed, and you should leave them empty too.</p>
+  <p><b>At restaurants:</b> you generally don't wait to be seated in casual places, you call the staff over rather than waiting to be noticed (사장님 / <i>sajangnim</i>, or press the table button), banchan side dishes are free and refillable, and <b>many dishes have a two-person minimum</b> — stews, grills and ssambap in particular. Reservations are unusual for two people; you queue instead, and the queues move.</p>
+
+  <h2 class="sec">If something goes wrong</h2>
+  <div class="tw"><table>
+   <tr><th>Need</th><th>Number</th><th>Note</th></tr>
+   <tr><td>Police</td><td class="n">112</td><td></td></tr>
+   <tr><td>Fire / ambulance</td><td class="n">119</td><td>Also the number for medical emergencies</td></tr>
+   <tr><td>Tourist helpline</td><td class="n">1330</td><td><b>Save this one.</b> 24 hours, free, English/Italian available, and they will interpret over the phone for a taxi driver or a doctor</td></tr>
+   <tr><td>Italian Embassy, Seoul</td><td class="n">+82 2 796 0491</td><td>Yongsan-gu<span class="vf"><a href="sources.md#src-emb">verify</a></span></td></tr>
+   <tr><td>US Embassy, Seoul</td><td class="n">+82 2 397 4114</td><td>Jongno-gu, near Gyeongbokgung<span class="vf"><a href="sources.md#src-emb">verify</a></span></td></tr>
+  </table></div>
+  <p><b>Pharmacies</b> (약국, <i>yakguk</i>) are everywhere and pharmacists often speak some English. For anything beyond a pharmacy, large hospitals have <b>International Healthcare Centres</b> with English-speaking staff — Severance and Asan in Seoul, Pusan National University Hospital in Busan. Korean healthcare is excellent and, for a visitor paying cash, moderately priced. Bring your EHIC/insurance details anyway.</p>
+  <p><b>Heat is the realistic risk on this trip</b>, not crime — Korea is extremely safe. Late August runs 30–34 °C at high humidity. Drink more than you think, use the convenience stores as cooling stations, and treat the midday block as indoor time. Every day in this plan has an air-conditioned anchor for that reason.</p>
+
+  <h2 class="sec">Luggage</h2>
+  <p><b>Coin lockers</b> in every metro and train station, roughly ₩2,000–4,000 for a few hours — the answer for your travel days when checkout is at 10:00 and check-in at 15:00.</p>
+  <p><b>Hotels will hold bags</b> before check-in and after checkout without being asked; all four of yours will.</p>
+  <p><b>Luggage delivery</b> is a genuinely useful Korean service: <b>Hanjin</b> and <b>CJ Logistics</b> will move a suitcase hotel-to-hotel or hotel-to-airport overnight for around ₩15,000–25,000. Worth considering for the Busan → Seoul leg if you'd rather do the KTX unencumbered. Ask your hotel desk to arrange it.</p>
+
+  <h2 class="sec">Apps to install before you fly</h2>
+  <div class="tw"><table>
+   <tr><th>App</th><th>What for</th></tr>
+   <tr><td><b>Naver Map</b></td><td>The one that actually gives directions</td></tr>
+   <tr><td><b>KakaoMap</b></td><td>Second opinion, better English labels</td></tr>
+   <tr><td><b>Kakao T</b></td><td>Taxis. Register a card at home</td></tr>
+   <tr><td><b>Papago</b></td><td>Naver's translator — much better at Korean than Google Translate, and does menu photos</td></tr>
+   <tr><td><b>Korail</b> (web)</td><td>Train tickets, via the English site</td></tr>
+   <tr><td><b>VisitKorea</b></td><td>Official tourism app; the one you already found</td></tr>
+   <tr><td>KakaoTalk</td><td>How Korea messages. Useful if you need to contact a guesthouse or a tour</td></tr>
+  </table></div>
+
+  <h2 class="sec">Enough Korean to be polite</h2>
+  <div class="phr">
+   <div>Hello</div><div>안녕하세요 · annyeonghaseyo</div>
+   <div>Thank you</div><div>감사합니다 · gamsahamnida</div>
+   <div>Yes / No</div><div>네 / 아니요 · ne / aniyo</div>
+   <div>Excuse me (to call staff)</div><div>저기요 · jeogiyo</div>
+   <div>How much is it?</div><div>얼마예요? · eolmayeyo?</div>
+   <div>Please give me this</div><div>이거 주세요 · igeo juseyo</div>
+   <div>The bill, please</div><div>계산해 주세요 · gyesanhae juseyo</div>
+   <div>Delicious</div><div>맛있어요 · masisseoyo</div>
+   <div>Water, please</div><div>물 주세요 · mul juseyo</div>
+   <div>Where is the toilet?</div><div>화장실 어디예요? · hwajangsil eodiyeyo?</div>
+   <div>I don't speak Korean</div><div>한국말 못해요 · hangungmal motaeyo</div>
+   <div>Not spicy, please</div><div>안 맵게 해주세요 · an maepge haejuseyo</div>
+   <div>Goodbye (you're leaving)</div><div>안녕히 계세요 · annyeonghi gyeseyo</div>
+  </div>
+
+  <h2 class="sec">Weather, and what to pack</h2>
+  <p>You are arriving at the <b>hottest, most humid end of the Korean year</b> and inside typhoon season, and leaving as it breaks.</p>
+  <div class="tw"><table>
+   <tr><th>Period</th><th>Typical</th><th>What it means</th></tr>
+   <tr><td><b>22 Aug – 1 Sep</b><br>Daejeon, Gyeongju</td><td class="n">30–34 °C<br>humidity 70–80%</td><td>Genuinely hard going in the middle of the day. Every day here has an indoor or shaded midday block for exactly this reason</td></tr>
+   <tr><td><b>1 – 11 Sep</b><br>Busan, Seoul</td><td class="n">26–30 °C<br>easing through the month</td><td>Noticeably better. Sea temperature is still warm enough to swim at Haeundae</td></tr>
+   <tr><td><b>Typhoons</b></td><td>Jul–Sep, tail end in September</td><td>Southern and coastal areas first — which is Busan and Tongyeong. Early September carries more risk than late<span class="vf"><a href="sources.md#src-weather">verify</a></span></td></tr>
+  </table></div>
+  <div class="note warn"><span class="lbl">Typhoon protocol</span>
+  <p>If a typhoon is named and tracking toward the south coast: <b>the KTX keeps running when roads and ferries stop</b>, cable cars close first (Tongyeong's especially), and coastal walkways shut. Check the Korea Meteorological Administration and your hotel desk. The two days most exposed are <b>Thursday 3 September (Tongyeong)</b> and any Busan coastal day — both have inland alternatives listed.</p></div>
+  <h3 class="sub">Pack</h3>
+  <p><b>Clothes:</b> linen and technical fabrics, not cotton t-shirts — you will sweat through everything. Enough for four or five days; the Seoul studio has a washing machine and the Daejeon residence likely does too. One long-sleeved layer for aggressive indoor air conditioning, which Korea does at full blast.</p>
+  <p><b>Shoes:</b> one pair you can walk 15 km in. Gamcheon, Hwaseong's walls and the Seokguram climb are all uphill. <b>Slip-on shoes are genuinely worth it</b> — you'll be taking them off at temples and traditional restaurants.</p>
+  <p><b>Bring:</b> a compact umbrella (it doubles as sun cover and Koreans use them that way), high-factor sunscreen, a refillable bottle, a portable battery, and a Type C/F adapter for Michele.</p>
+  <p><b>Michele, specifically:</b> conference clothes for five days that survive 33 °C and a taxi, plus something for the Thursday banquet.</p>`;
+}
+
+/* ═══════════════ WIRING ═══════════════ */
+function setView(v){
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
+  document.querySelectorAll("#tabs button").forEach(b=>{
+    if(b.dataset.v===v) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  store.set("view",v);
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("click", e=>{
+  const tab = e.target.closest("#tabs button");
+  if(tab){ setView(tab.dataset.v); return; }
+
+  const tog = e.target.closest("[data-toggle]");
+  if(tog){
+    const art = tog.closest(".day");
+    art.classList.toggle("open");
+    const o = store.get("open",{});
+    if(art.classList.contains("open")) o[art.dataset.date]=1; else delete o[art.dataset.date];
+    store.set("open",o);
+    return;
+  }
+
+  const cj = e.target.closest("[data-city]");
+  if(cj){
+    const c = cj.dataset.city;
+    document.querySelectorAll("#cityJump button").forEach(b=>b.classList.toggle("on", b===cj));
+    const first = DAYS.find(d=>d.city===c);
+    const el = document.querySelector(`.day[data-date="${first.date}"]`);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+});
+
+$("#dateOv").addEventListener("change", e=>{
+  store.set("dateOverride", e.target.value || null);
+  renderToday();
+});
+$("#dateReset").addEventListener("click", ()=>{
+  store.set("dateOverride", null);
+  renderToday();
+});
+
+renderDays(); renderTravel(); renderStays(); renderInfo(); renderToday();
+setView(store.get("view","today"));
+</script>
+</body>
+</html>
