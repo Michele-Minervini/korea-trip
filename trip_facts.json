@@ -1,0 +1,276 @@
+{
+  "_comment": "Canonical trip facts. Repo documents are authoritative; anything marked verify:false or status UNCONFIRMED is not yet evidenced by a booking document in the repo. Built in Phase 0 from: 'Arrival Trip.docx', 'Trip back.docx', '2weeks plan.docx', 'Internet in Korea.docx', 'AQIS_2026_overall_timetable_August_10 (1).pdf'.",
+  "generated": "2026-08-15",
+  "trip": {
+    "name": "Korea — Michele & Selene",
+    "korea_arrival": "2026-08-22",
+    "korea_departure": "2026-09-11",
+    "nights_in_korea": 20,
+    "cities_slept_in": ["UNDECIDED (22-23 Aug)", "Daejeon", "Gyeongju", "Busan", "Seoul"],
+    "timezone": "Asia/Seoul (UTC+9, no DST)"
+  },
+
+  "travellers": [
+    { "id": "michele", "name": "Michele Minervini", "role": "at AQIS conference 24-28 Aug", "origin": "Albuquerque (ABQ), USA" },
+    { "id": "selene", "name": "Selene Maria Manzi", "role": "working remotely during conference hours", "origin": "Catania (CTA), Italy" }
+  ],
+
+  "flights": [
+    {
+      "traveller": "selene", "leg": "CTA-FCO", "date": "2026-08-21",
+      "airline": "Ryanair", "number": "FR1171",
+      "dep": { "airport": "CTA", "time": "08:00" }, "arr": { "airport": "FCO", "time": "09:30" },
+      "ref": "A8YV6E", "price": "69.84 EUR", "status": "CONFIRMED", "source": "Arrival Trip.docx"
+    },
+    {
+      "traveller": "selene", "leg": "FCO-ICN", "date": "2026-08-21",
+      "airline": "Asiana Airlines", "number": "OZ562", "aircraft": "A350-900",
+      "dep": { "airport": "FCO", "time": "21:25" }, "arr": { "airport": "ICN", "time": "15:40", "date": "2026-08-22" },
+      "duration": "11h15m", "ref": "CJ8RR9", "price": "527.60 USD",
+      "notes": "Checked bag + carry-on included. Seats not included.",
+      "status": "CONFIRMED", "source": "Arrival Trip.docx"
+    },
+    {
+      "traveller": "michele", "leg": "ABQ-SLC", "date": "2026-08-21",
+      "airline": "Delta", "number": "DL4152", "aircraft": "Embraer 175 (SkyWest)",
+      "dep": { "airport": "ABQ", "time": "08:00" }, "arr": { "airport": "SLC", "time": "09:50" },
+      "layover": "1h30m at SLC", "price": "647 USD (whole itinerary)",
+      "status": "UNCONFIRMED", "verify": false,
+      "note": "Repo screenshot is a Google Flights search result with a 'Select flight' button, not a booking confirmation. No PNR present.",
+      "source": "Arrival Trip.docx"
+    },
+    {
+      "traveller": "michele", "leg": "SLC-ICN", "date": "2026-08-21",
+      "airline": "Delta", "number": "DL173", "aircraft": "Airbus A350",
+      "dep": { "airport": "SLC", "time": "11:20", "note": "inferred from 1h30m layover after 09:50 arrival" },
+      "arr": { "airport": "ICN", "time": "15:20", "date": "2026-08-22" },
+      "status": "UNCONFIRMED", "verify": false,
+      "note": "Same screenshot as ABQ-SLC. No PNR present.",
+      "source": "Arrival Trip.docx"
+    },
+    {
+      "traveller": "michele", "leg": "ICN-PVG", "date": "2026-09-11",
+      "airline": "China Eastern", "number": "MU5042",
+      "dep": { "airport": "ICN", "time": "12:55" }, "arr": { "airport": "PVG", "time": "14:15" },
+      "duration": "2h20m", "ref": "PZ08Y3", "agency_ref": "HQNS96", "price": "176.90 USD",
+      "status": "CONFIRMED", "source": "Trip back.docx"
+    },
+    {
+      "traveller": "selene", "leg": "ICN-MXP", "date": "2026-09-11",
+      "airline": "Korean Air", "number": "KE927",
+      "dep": { "airport": "ICN", "time": "13:35" }, "arr": { "airport": "MXP", "time": "20:00" },
+      "duration": "13h25m", "ref": "CKEGCM", "agency_ref": "HK7P87", "trip_id": "1027010341",
+      "price": "844.70 USD",
+      "status": "CONFIRMED", "source": "Trip back.docx"
+    }
+  ],
+
+  "hotels": [
+    {
+      "id": "daejeon", "city": "Daejeon", "checkin": "2026-08-22", "checkout": "2026-08-29",
+      "nights": 7, "name": "Good Morning Residence Hotel Hue",
+      "address": "21 Dunsan-ro 73beon-gil, Seo-gu, Daejeon (1314 Dunsan-dong)",
+      "phone": "+82 42 489 4000",
+      "district": "Dunsan-dong — Daejeon's main commercial/dining district",
+      "nearest_metro": "Tanbang Station (Daejeon Metro Line 1), ~10 min walk",
+      "status": "CONFIRMED", "verify": true,
+      "note": "Booked on Booking.com for 22-29 Aug (7 nights), confirmed by Michele on 2026-08-15. NOTE: '2weeks plan.docx' says '24 - 29 august' — that file is out of date and should not be used for dates. No confirmation screenshot is in the repo; address and phone below are from public listings, not from the booking document, so verify on arrival.",
+      "source": "Michele, 2026-08-15 (dates + booking); address via momondo/VisitKorea listings"
+    },
+    {
+      "id": "gyeongju", "city": "Gyeongju", "checkin": "2026-08-29", "checkout": "2026-09-01",
+      "nights": 3, "name": "H Avenue Hotel in Gyeongju",
+      "address": "20, Taejong-ro 685beon-gil, Gyeongju, 38157",
+      "booking_ref": "9162045989058950980", "price": "220.98 USD", "paid": "2026-07-25",
+      "status": "CONFIRMED", "source": "2weeks plan.docx (Booking.com receipt)"
+    },
+    {
+      "id": "busan", "city": "Busan", "checkin": "2026-09-01", "checkout": "2026-09-05",
+      "nights": 4, "name": "Marysol by Haeundae beach",
+      "address": "37, Gunam-ro, Haeundae-gu, Busan, 48095",
+      "booking_ref": "2989947762225844282", "price": "271.45 USD", "paid": "2026-07-25",
+      "status": "CONFIRMED", "source": "2weeks plan.docx (Booking.com receipt)"
+    },
+    {
+      "id": "seoul", "city": "Seoul", "checkin": "2026-09-05", "checkout": "2026-09-11",
+      "nights": 6, "name": "Top Hotel & Residence",
+      "address": "14, Samil-daero 28-gil, Jongno-gu, Seoul, 03133",
+      "phone": "+82 10 9513 5247",
+      "gps": "N 37°34.412', E 126°59.338'",
+      "district": "Ikseon-dong / Jongno 3-ga",
+      "booking_ref": "5463.378.743", "pin": "4909",
+      "room": "Standard Studio Double, 2 adults, 1 full bed",
+      "checkin_window": "15:00-22:00", "checkout_window": "10:00-11:00",
+      "price": "562 USD (KRW 823,680)",
+      "amenities": ["Desk", "Kitchen", "Washing machine", "Air conditioning", "Private bathroom", "TV", "Refrigerator", "Microwave", "Extra long beds"],
+      "cancellation": "Free until 7 days before arrival (i.e. by 2026-08-29)",
+      "status": "CONFIRMED", "source": "2weeks plan.docx (Booking.com confirmation)",
+      "note": "Listing explicitly includes a Desk — relevant for Selene's remote work. Wifi is not itemised in the confirmation and should be verified with the property."
+    }
+  ],
+
+  "conference": {
+    "name": "AQIS 2026 — 26th Asian Quantum Information Science Conference",
+    "host": "Graduate School of Quantum Science and Technology, KAIST",
+    "venue_main": "KAIST Auditorium (E15)",
+    "venue_address": "291 Daehak-ro, Yuseong-gu, Daejeon 34141",
+    "venue_korean_for_taxi": "카이스트 대강당(E15)",
+    "other_halls": [
+      "Hall 2 — Yang Bun Soon Building (E16-1), Room 207",
+      "Hall 3 — Humanities & Social Sciences Building (N4), Room 1101"
+    ],
+    "venue_note": "Venue was MOVED from Fusion Hall, KI Building (E4) to KAIST Auditorium (E15). The 'Arrival Trip.docx' screenshot in the repo still says E4 and is out of date.",
+    "attendee": "michele",
+    "dates": "2026-08-24 to 2026-08-28",
+    "banquet": {
+      "date": "2026-08-27", "start": "18:30", "end": "20:30",
+      "venue": "Vesta Buffet", "address": "70 Mannyeon-ro, Seo-gu, Daejeon",
+      "note": "Mannyeon-ro is in the Dunsan area, i.e. very close to the hotel."
+    },
+    "days": [
+      {
+        "date": "2026-08-24", "weekday": "Mon",
+        "michele_busy_from": "08:00", "michele_busy_to": "18:30",
+        "blocks": [
+          { "t": "08:00-09:00", "what": "Registration" },
+          { "t": "09:00-09:20", "what": "Opening" },
+          { "t": "09:30-10:00", "what": "Memorial: Jozef Gruska (Shigeru Yamashita)" },
+          { "t": "10:00-10:30", "what": "Break" },
+          { "t": "10:30-12:00", "what": "Long Talks L1 (3 rooms x 3)" },
+          { "t": "12:00-14:00", "what": "Lunch" },
+          { "t": "14:00-15:00", "what": "Regular Talks R1" },
+          { "t": "15:00-15:30", "what": "Break" },
+          { "t": "15:30-16:00", "what": "Invited: Clive Aw (CQT, NUS)" },
+          { "t": "16:00-16:30", "what": "Invited: Christian Kokail (QuEra)" },
+          { "t": "16:30-18:30", "what": "Poster Session I" }
+        ],
+        "free_window": "after 18:30"
+      },
+      {
+        "date": "2026-08-25", "weekday": "Tue",
+        "michele_busy_from": "08:00", "michele_busy_to": "18:30",
+        "blocks": [
+          { "t": "08:00-09:00", "what": "Registration" },
+          { "t": "09:00-10:00", "what": "Plenary: Kihwan Kim (IBS Korea)" },
+          { "t": "10:00-10:30", "what": "Break" },
+          { "t": "10:30-12:00", "what": "Long Talks L2" },
+          { "t": "12:00-14:00", "what": "Lunch" },
+          { "t": "14:00-15:00", "what": "Regular Talks R2" },
+          { "t": "15:00-15:30", "what": "Break" },
+          { "t": "15:30-16:00", "what": "Invited: Zoe Holmes (EPFL)" },
+          { "t": "16:00-16:30", "what": "Memorial: M. W. Hall (Shuming Cheng)" },
+          { "t": "16:30-18:30", "what": "Poster Session II" }
+        ],
+        "free_window": "after 18:30"
+      },
+      {
+        "date": "2026-08-26", "weekday": "Wed",
+        "michele_busy_from": "09:00", "michele_busy_to": "12:00",
+        "blocks": [
+          { "t": "09:00-10:00", "what": "Plenary: Yvonne Gao (CQT, NUS)" },
+          { "t": "10:00-10:30", "what": "Break" },
+          { "t": "10:30-11:50", "what": "Regular Talks R3" },
+          { "t": "12:00-18:30", "what": "FREE TIME (optional excursion)" }
+        ],
+        "free_window": "12:00 onwards — afternoon AND evening both free",
+        "note": "This is the single biggest free block of the conference week. The program labels it 'Free time (Excursion)', which implies an optional organised excursion may exist — needs confirming with the organisers."
+      },
+      {
+        "date": "2026-08-27", "weekday": "Thu",
+        "michele_busy_from": "09:00", "michele_busy_to": "20:30",
+        "blocks": [
+          { "t": "09:00-10:00", "what": "Plenary: Min-Hsiu Hsieh (Foxconn / Sydney)" },
+          { "t": "10:00-10:30", "what": "Break" },
+          { "t": "10:30-12:00", "what": "Long Talks L3" },
+          { "t": "12:00-14:00", "what": "Lunch" },
+          { "t": "14:00-15:00", "what": "Regular Talks R4" },
+          { "t": "15:00-15:30", "what": "Break" },
+          { "t": "15:30-17:30", "what": "Poster Session III" },
+          { "t": "18:30-20:30", "what": "BANQUET — Vesta Buffet, 70 Mannyeon-ro, Seo-gu" }
+        ],
+        "free_window": "17:30-18:30 gap, then banquet; free after 20:30",
+        "note": "Banquet is Thursday, NOT Wednesday. Venue is in Dunsan, close to the hotel."
+      },
+      {
+        "date": "2026-08-28", "weekday": "Fri",
+        "michele_busy_from": "09:00", "michele_busy_to": "18:30",
+        "blocks": [
+          { "t": "09:00-10:00", "what": "Plenary: Mauro Paternostro (University of Palermo)" },
+          { "t": "10:00-10:30", "what": "Break" },
+          { "t": "10:30-12:00", "what": "Long Talks L4" },
+          { "t": "12:00-14:00", "what": "Lunch" },
+          { "t": "14:00-15:00", "what": "Regular Talks R5" },
+          { "t": "15:00-15:30", "what": "Break" },
+          { "t": "15:30-16:30", "what": "Regular Talks R6 (Main Hall only)" },
+          { "t": "16:30-17:00", "what": "Break" },
+          { "t": "17:00-17:30", "what": "Invited: Ulrik Andersen (DTU Denmark)" },
+          { "t": "17:30-18:00", "what": "Invited: Jianwei Wang (Peking University)" },
+          { "t": "18:00-18:30", "what": "Closing" }
+        ],
+        "free_window": "after 18:30"
+      }
+    ],
+    "source": "AQIS_2026_overall_timetable_August_10 (1).pdf; aqis-conf.org/2026/venue-access/"
+  },
+
+  "days": [
+    { "date": "2026-08-22", "weekday": "Sat", "flag": "travel", "sleep": "Daejeon", "note": "Michele lands ICN 15:20, Selene lands ICN 15:40. Out of immigration realistically 16:30-17:30, then ~2h30-3h to Daejeon. Arrive hotel ~20:00-21:00. Nothing planned beyond dinner." },
+    { "date": "2026-08-23", "weekday": "Sun", "flag": "free", "sleep": "Daejeon", "note": "Only fully free daytime day before the conference, and a jet-lag day. Keep it light and Daejeon-local." },
+    { "date": "2026-08-24", "weekday": "Mon", "flag": "conference", "sleep": "Daejeon", "note": "Conference 08:00-18:30." },
+    { "date": "2026-08-25", "weekday": "Tue", "flag": "conference", "sleep": "Daejeon" },
+    { "date": "2026-08-26", "weekday": "Wed", "flag": "conference", "sleep": "Daejeon", "note": "Free from 12:00, afternoon and evening." },
+    { "date": "2026-08-27", "weekday": "Thu", "flag": "conference", "sleep": "Daejeon", "note": "Conference banquet 18:30-20:30." },
+    { "date": "2026-08-28", "weekday": "Fri", "flag": "conference", "sleep": "Daejeon", "note": "Conference ends 18:30." },
+    { "date": "2026-08-29", "weekday": "Sat", "flag": "travel", "sleep": "Gyeongju", "note": "Daejeon checkout -> Gyeongju. Intercity leg NOT BOOKED." },
+    { "date": "2026-08-30", "weekday": "Sun", "flag": "free", "sleep": "Gyeongju" },
+    { "date": "2026-08-31", "weekday": "Mon", "flag": "free", "sleep": "Gyeongju", "note": "MONDAY — many Korean museums close on Mondays. Plan accordingly." },
+    { "date": "2026-09-01", "weekday": "Tue", "flag": "travel", "sleep": "Busan", "note": "Gyeongju checkout -> Busan. Intercity leg NOT BOOKED." },
+    { "date": "2026-09-02", "weekday": "Wed", "flag": "free", "sleep": "Busan" },
+    { "date": "2026-09-03", "weekday": "Thu", "flag": "free", "sleep": "Busan" },
+    { "date": "2026-09-04", "weekday": "Fri", "flag": "free", "sleep": "Busan" },
+    { "date": "2026-09-05", "weekday": "Sat", "flag": "travel", "sleep": "Seoul", "note": "Busan checkout -> Seoul. Seoul check-in 15:00-22:00. Intercity leg NOT BOOKED." },
+    { "date": "2026-09-06", "weekday": "Sun", "flag": "free", "sleep": "Seoul" },
+    { "date": "2026-09-07", "weekday": "Mon", "flag": "free", "sleep": "Seoul", "note": "MONDAY — museum closures. Also note Gyeongbokgung palace closes Tuesdays, Changdeokgung Mondays; verify in Phase 2." },
+    { "date": "2026-09-08", "weekday": "Tue", "flag": "free", "sleep": "Seoul" },
+    { "date": "2026-09-09", "weekday": "Wed", "flag": "free", "sleep": "Seoul" },
+    { "date": "2026-09-10", "weekday": "Thu", "flag": "free", "sleep": "Seoul", "note": "Last full day." },
+    { "date": "2026-09-11", "weekday": "Fri", "flag": "travel", "sleep": null, "note": "Departure. Michele MU5042 12:55, Selene KE927 13:35. Hotel checkout window is 10:00-11:00 but they must leave earlier — see open question." }
+  ],
+
+  "intercity_legs": [
+    { "date": "2026-08-22", "from": "ICN Airport", "to": "Daejeon", "status": "NOT BOOKED", "note": "Same evening as landing. Both travellers land within 20 min of each other." },
+    { "date": "2026-08-29", "from": "Daejeon", "to": "Gyeongju", "status": "NOT BOOKED", "note": "Gyeongju's KTX station is Singyeongju, ~9 km outside the centre." },
+    { "date": "2026-09-01", "from": "Gyeongju", "to": "Busan", "status": "NOT BOOKED" },
+    { "date": "2026-09-05", "from": "Busan", "to": "Seoul", "status": "NOT BOOKED" },
+    { "date": "2026-09-11", "from": "Seoul", "to": "ICN Airport", "status": "NOT BOOKED" }
+  ],
+
+  "connectivity_shortlist": {
+    "note": "From 'Internet in Korea.docx' — eSIM providers Michele was comparing, no decision recorded.",
+    "providers": ["Saily", "Airalo", "Holafly", "Nomad", "Ubigi"],
+    "holafly_link_params": "22 days, 2026-08-21 to 2026-09-11",
+    "status": "NOT PURCHASED"
+  },
+
+  "preferences": {
+    "_source": "Michele, 2026-08-15",
+    "pace": "relaxed — 3 substantive stops per full day, long meals, breaks built in for heat",
+    "selene_work": "flexible hours; she adapts to Michele. They reunite as soon as each conference day ends.",
+    "michele_constraint": "must attend the full published conference hours; no flexibility",
+    "day_trips_wanted": [
+      { "when": "2026-08-26", "what": "Daejeon-area outing in the free 12:00-18:30 block" },
+      { "when": "one Busan day", "what": "Tongyeong or Geoje coastal day trip" },
+      { "when": "one Seoul day", "what": "DMZ / JSA (organised tour, must pre-book)" },
+      { "when": "one Seoul day", "what": "Suwon Hwaseong fortress (half day)" }
+    ],
+    "day_trip_cost_note": "Two Seoul day trips leave 3 of 5 free Seoul days for the city itself; one Busan day trip leaves 2 full Busan city days. Flagged to Michele."
+  },
+
+  "open_questions": [
+    "Is Michele's ABQ-SLC-ICN Delta itinerary actually ticketed? The repo only has a Google Flights search screenshot with no PNR.",
+    "Is there an official AQIS Wednesday excursion, and is Michele signed up? The program says 'Free time (Excursion)'.",
+    "Is Selene able to attend the Thursday banquet (accompanying-person ticket)?",
+    "Restaurant budget band.",
+    "Nothing is booked for any of the 6 intercity legs."
+  ]
+}
