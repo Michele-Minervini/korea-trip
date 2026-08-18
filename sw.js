@@ -1,6 +1,6 @@
 /* Offline cache for the Korea dashboard.
    Bump CACHE when you change index.html — old caches are dropped on activate. */
-const CACHE = "korea-2026-v1";
+const CACHE = "korea-2026-v2";
 const ASSETS = [
   "./",
   "./index.html",
