@@ -1,6 +1,10 @@
 /* Offline cache for the Korea dashboard.
    Bump CACHE when you change index.html — old caches are dropped on activate. */
-const CACHE = "korea-2026-v2";
+const CACHE = "korea-2026-v3";
+// Every cache this app has ever made starts with this. Cache storage is shared
+// by the whole michele-minervini.github.io site, so cleanup must only touch
+// caches with this prefix — other apps there keep their offline copies too.
+const PREFIX = "korea-";
 const ASSETS = [
   "./",
   "./index.html",
@@ -23,7 +27,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
